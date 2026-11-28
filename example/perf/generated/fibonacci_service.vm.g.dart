@@ -2,22 +2,35 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
 
 import '../fibonacci_service.dart';
 
-void _start$FibonacciService(WorkerRequest command) {
-  /// VM entry point for FibonacciService
-  run($FibonacciServiceInitializer, command);
+import 'package:squadron/squadron_process_runner.dart';
+
+const $FibonacciServiceIpcEntryPoint = IpcEntryPoint('');
+
+void main() {
+  /// IPC entry point for FibonacciService
+  runWorkerProcess($FibonacciServiceInitializer);
 }
 
-EntryPoint $getFibonacciServiceActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$FibonacciService;
+const $FibonacciServiceVmEntryPoint = InProcEntryPoint(_start$FibonacciService);
+
+void _start$FibonacciService(WorkerRequest command) {
+  /// VM entry point for FibonacciService
+  runWorkerService($FibonacciServiceInitializer, command);
+}
+
+EntryPoint $getFibonacciServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $FibonacciServiceVmEntryPoint;
+  } else if (channelType.isIpc) {
+    return $FibonacciServiceIpcEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

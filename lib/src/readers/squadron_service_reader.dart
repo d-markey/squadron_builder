@@ -16,11 +16,13 @@ class SquadronServiceReader {
     this.local,
     this.worker,
     this.pool,
-    this.vm,
+    this.inProc,
+    this.ipc,
     this.js,
     this.wasm,
     this.baseUrl,
     this.version,
+    this.process,
   ) : name = clazz.name ?? '',
       isBase = clazz.isBase,
       parameters = SquadronParameters(_typeManager) {
@@ -38,13 +40,16 @@ class SquadronServiceReader {
   final bool local;
   final bool worker;
   final bool pool;
-  final bool vm;
+  final bool inProc;
+  final bool ipc;
   final bool js;
   final bool wasm;
   final String baseUrl;
   final int? version;
+  final String process;
 
   bool get web => js | wasm;
+  bool get vm => inProc | ipc;
 
   final TypeManager _typeManager;
 
@@ -116,11 +121,13 @@ class SquadronServiceReader {
     var local = false;
     var worker = false;
     var pool = false;
-    var vm = false;
+    var inProc = false;
+    var ipc = false;
     var js = false;
     var wasm = false;
 
     var baseUrl = '';
+    var process = '';
     int? version;
 
     for (var annotation in reader.annotations) {
@@ -128,13 +135,17 @@ class SquadronServiceReader {
         local = true;
       } else {
         worker = true;
-        final targetPlatform = annotation.getInt('targetPlatform');
-        if (targetPlatform.hasVm) vm = true;
-        if (targetPlatform.hasJs) js = true;
-        if (targetPlatform.hasWasm) wasm = true;
+        final targetChannels = annotation.getInt('targetChannels');
+        if (targetChannels.hasInProc) inProc = true;
+        if (targetChannels.hasIpc) ipc = true;
+        if (targetChannels.hasJs) js = true;
+        if (targetChannels.hasWasm) wasm = true;
         if (annotation.getBool('pool')) pool = true;
         if (baseUrl.isEmpty) {
           baseUrl = annotation.getString('baseUrl');
+        }
+        if (process.isEmpty && ipc) {
+          process = annotation.getString('process');
         }
         final v = annotation.getNullableInt('version');
         if (v != null && (version == null || v > version)) {
@@ -152,11 +163,13 @@ class SquadronServiceReader {
       local,
       worker,
       pool,
-      vm,
+      inProc,
+      ipc,
       js,
       wasm,
       baseUrl,
       version,
+      process,
     );
   }
 }

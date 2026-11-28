@@ -1,6 +1,6 @@
 name: squadron_builder
 description: Dart code generator for Squadron workers. Implement your worker service and let squadron_builder bridge the gap with Web Workers and Isolates!
-version: 9.3.2
+version: 10.0.0-wip
 homepage: https://github.com/d-markey/squadron_builder
 repository: https://github.com/d-markey/squadron_builder
 
@@ -13,7 +13,7 @@ platforms:
   macos:
 
 dependencies:
-  squadron: ">=7.4.3"
+  squadron: ^8.0.0
   build:
   source_gen:
   analyzer: ">=8.2.0"
@@ -38,6 +38,12 @@ dependency_overrides:
     git:
       url: https://github.com/d-markey/source_gen_test
       ref: d271beef8fca65157854cffd0e2e648242b8f987
+  squadron:
+    git:
+      url: https://github.com/d-markey/squadron
+  squadron_build_hook:
+    git:
+      url: https://github.com/d-markey/squadron_build_hook
 
 topics:
   - concurrency

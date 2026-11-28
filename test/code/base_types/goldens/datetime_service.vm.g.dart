@@ -11,13 +11,15 @@ import '../datetime_service.dart';
 
 void _start$DateTimeService(WorkerRequest command) {
   /// VM entry point for DateTimeService
-  run($DateTimeServiceInitializer, command);
+  runWorkerService($DateTimeServiceInitializer, command);
 }
 
-EntryPoint $getDateTimeServiceActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$DateTimeService;
+const $DateTimeServiceVmEntryPoint = InProcEntryPoint(_start$DateTimeService);
+
+EntryPoint $getDateTimeServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $DateTimeServiceVmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

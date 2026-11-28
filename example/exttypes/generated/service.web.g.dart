@@ -2,7 +2,7 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
@@ -11,15 +11,20 @@ import '../service.dart';
 
 void main() {
   /// Web entry point for Service
-  run($ServiceInitializer);
+  runWorkerService($ServiceInitializer);
 }
 
-EntryPoint $getServiceActivator(SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return Squadron.uri('~/workers/service.web.g.dart.js');
-  } else if (platform.isWasm) {
-    return Squadron.uri('~/workers/service.web.g.dart.wasm');
+const $ServiceJsEntryPoint = WebEntryPoint('~/workers/service.web.g.dart.js');
+const $ServiceWasmEntryPoint = WebEntryPoint(
+  '~/workers/service.web.g.dart.wasm',
+);
+
+EntryPoint $getServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $ServiceJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $ServiceWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

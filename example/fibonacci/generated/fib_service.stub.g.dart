@@ -2,12 +2,12 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
 
 import 'dart:core' as dc;
 
-EntryPoint $getFibServiceActivator(SquadronPlatformType platform) =>
+EntryPoint $getFibServiceActivator(WorkerChannelType channelType) =>
     throw dc.UnimplementedError();

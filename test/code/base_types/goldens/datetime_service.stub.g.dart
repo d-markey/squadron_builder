@@ -7,5 +7,5 @@
 
 import 'package:squadron/squadron.dart';
 
-EntryPoint $getDateTimeServiceActivator(SquadronPlatformType platform) =>
+EntryPoint $getDateTimeServiceActivator(WorkerChannelType channelType) =>
     throw UnimplementedError();

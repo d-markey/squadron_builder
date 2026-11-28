@@ -65,7 +65,7 @@ class BuildStepCodeEvent extends BuildStepEvent {
         'Library "$_libraryName" defines multiple services including some targeting Web platforms. '
         'This will not work in production as each Web Worker needs its own URL and its own communication channel. '
         'As a result, Web worker services must be implemented in separate libraries. '
-        'If support for Web platforms is not required, code generation for these platforms can be turned off e.g. by using `@SquadronService.vm()` only.',
+        'If support for Web platforms is not required, code generation for these platforms can be turned off e.g. by using `@SquadronService.inProc()` only.',
       );
     }
   }
@@ -158,6 +158,10 @@ class BuildStepCodeEvent extends BuildStepEvent {
 
   void importSquadron(AssetId asset, String alias) {
     _import(asset, 'package:squadron/squadron.dart', alias);
+  }
+
+  void importSquadronProcessRunner(AssetId asset, String alias) {
+    _import(asset, 'package:squadron/squadron_process_runner.dart', alias);
   }
 
   void importDartCore(AssetId asset, String alias) {

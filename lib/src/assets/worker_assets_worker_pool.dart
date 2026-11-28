@@ -20,6 +20,23 @@ extension on WorkerAssets {
     final publicWorkerPool = '${_service.name}WorkerPool';
     final workerPool = finalizable ? '_\$$publicWorkerPool' : publicWorkerPool;
 
+    final workerIpcParams = _service.parameters.clone();
+    workerIpcParams.addOptional('process', TString);
+    workerIpcParams.addOptional('threadHook', TPlatformThreadHook);
+    final ipcEm = workerIpcParams.addOptional(
+      'exceptionManager',
+      TExceptionManager,
+    );
+
+    final poolIpcParams = workerIpcParams.clone();
+    final ipcCs = poolIpcParams.addOptional(
+      'concurrencySettings',
+      TConcurrencySettings,
+    );
+    final ipcAdditionalArgs =
+        '${ipcCs.namedArgument()}, ${ipcEm.namedArgument()}';
+    final workerIpcArgs = workerIpcParams.asArguments();
+
     final exceptionManager = '$TExceptionManager exceptionManager';
     final workerArgs = workerParams.asArguments();
     final additionalArgs = '${cs.namedArgument()}, ${em.namedArgument()}';
@@ -30,7 +47,11 @@ extension on WorkerAssets {
           // ignore: use_super_parameters
           $workerPool($poolParams) : super(($exceptionManager) => $_worker($workerArgs), $additionalArgs);
 
-          ${_service.vm ? '// ignore: use_super_parameters\n$workerPool.vm($poolParams) : super(($exceptionManager) => $_worker.vm($workerArgs), $additionalArgs);' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use $workerPool.inProc() instead\')\n// ignore: use_super_parameters\n$workerPool.vm($poolParams) : super(($exceptionManager) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
+
+          ${_service.inProc ? '// ignore: use_super_parameters\n$workerPool.inProc($poolParams) : super(($exceptionManager) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
+
+          ${_service.ipc ? '// ignore: use_super_parameters\n$workerPool.ipc($poolIpcParams) : super(($exceptionManager) => $_worker.ipc($workerIpcArgs), $ipcAdditionalArgs);' : ''}
 
           ${_service.js ? '// ignore: use_super_parameters\n$workerPool.js($poolParams) : super(($exceptionManager) => $_worker.js($workerArgs), $additionalArgs);' : ''}
 
@@ -55,7 +76,11 @@ extension on WorkerAssets {
 
           $publicWorkerPool(${poolParams.toStringNoFields()}) : this._($workerPool($poolArgs));
 
-          ${_service.vm ? '$publicWorkerPool.vm(${poolParams.toStringNoFields()}) : this._($workerPool.vm($poolArgs));' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use $publicWorkerPool.inProc() instead\')\n$publicWorkerPool.vm(${poolParams.toStringNoFields()}) : this._($workerPool.inProc($poolArgs));' : ''}
+
+          ${_service.inProc ? '$publicWorkerPool.inProc(${poolParams.toStringNoFields()}) : this._($workerPool.inProc($poolArgs));' : ''}
+
+          ${_service.ipc ? '$publicWorkerPool.ipc(${poolIpcParams.toStringNoFields()}) : this._($workerPool.ipc(${poolIpcParams.asArguments()}));' : ''}
 
           ${_service.js ? '$publicWorkerPool.js(${poolParams.toStringNoFields()}) : this._($workerPool.js($poolArgs));' : ''}
 

@@ -9,7 +9,7 @@ import 'generated/sample_service.activator.g.dart';
 
 part 'generated/sample_service.worker.g.dart';
 
-@SquadronService(targetPlatform: TargetPlatform.wasm)
+@SquadronService(targetChannels: TargetChannels.wasm)
 class SampleService {
   @squadronMethod
   Future<DataOut> compute(DataIn input) async {

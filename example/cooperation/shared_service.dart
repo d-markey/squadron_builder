@@ -9,7 +9,7 @@ import 'generated/shared_service.activator.g.dart';
 
 part 'generated/shared_service.worker.g.dart';
 
-@vmService
+@inProcService
 class SharedService {
   SharedService(this._name);
 

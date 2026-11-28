@@ -2,7 +2,7 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
@@ -13,13 +13,17 @@ import '../fib_service.dart';
 
 void main() {
   /// Web entry point for FibService
-  run($FibServiceInitializer);
+  runWorkerService($FibServiceInitializer);
 }
 
-EntryPoint $getFibServiceActivator(SquadronPlatformType platform) {
-  if (platform.isWeb) {
-    return Squadron.uri('/workers/fib_service.web.g.dart.js');
+const $FibServiceJsEntryPoint = WebEntryPoint(
+  '/workers/fib_service.web.g.dart.js',
+);
+
+EntryPoint $getFibServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isWeb) {
+    return $FibServiceJsEntryPoint;
   } else {
-    throw dc.UnsupportedError('${platform.label} not supported.');
+    throw dc.UnsupportedError('${channelType.label} not supported.');
   }
 }

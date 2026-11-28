@@ -6,8 +6,12 @@ mixin _ImportedTypesMixin {
   final _importedTypes = {
     PckUri.squadron: {
       'EntryPoint': ImportedType.unset,
+      'InProcEntryPoint': ImportedType.unset,
+      'IpcEntryPoint': ImportedType.unset,
+      'WebEntryPoint': ImportedType.unset,
       'Squadron': ImportedType.unset,
       'SquadronPlatformType': ImportedType.unset,
+      'WorkerChannelType': ImportedType.unset,
       'Channel': ImportedType.unset,
       'PlatformChannel': ImportedType.unset,
       'WorkerService': ImportedType.unset,
@@ -53,6 +57,7 @@ mixin _ImportedTypesMixin {
       'Finalizer': ImportedType.unset,
       'UnimplementedError': ImportedType.unset,
       'UnsupportedError': ImportedType.unset,
+      'Deprecated': ImportedType.unset,
     },
   };
 
@@ -65,8 +70,12 @@ mixin _ImportedTypesMixin {
   late final _dartCore = _importedTypes[PckUri.dartCore]!;
 
   ImportedType get TEntryPoint => _sq['EntryPoint']!;
+  ImportedType get TInProcEntryPoint => _sq['InProcEntryPoint']!;
+  ImportedType get TIpcEntryPoint => _sq['IpcEntryPoint']!;
+  ImportedType get TWebEntryPoint => _sq['WebEntryPoint']!;
   ImportedType get TSquadron => _sq['Squadron']!;
   ImportedType get TSquadronPlatformType => _sq['SquadronPlatformType']!;
+  ImportedType get TWorkerChannelType => _sq['WorkerChannelType']!;
   ImportedType get TChannel => _sq['Channel']!;
   ImportedType get TPlatformChannel => _sq['PlatformChannel']!;
   ImportedType get TWorkerService => _sq['WorkerService']!;
@@ -112,4 +121,5 @@ mixin _ImportedTypesMixin {
   ImportedType get TFinalizer => _dartCore['Finalizer']!;
   ImportedType get TUnimplementedError => _dartCore['UnimplementedError']!;
   ImportedType get TUnsupportedError => _dartCore['UnsupportedError']!;
+  ImportedType get TDeprecated => _dartCore['Deprecated']!;
 }

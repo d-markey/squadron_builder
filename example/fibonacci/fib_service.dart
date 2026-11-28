@@ -11,8 +11,8 @@ import 'generated/fib_service.activator.g.dart';
 part 'generated/fib_service.worker.g.dart';
 
 @localService
-@SquadronService(targetPlatform: TargetPlatform.vm)
-@SquadronService(targetPlatform: TargetPlatform.js, baseUrl: '/workers')
+@inProcService
+@SquadronService.web(baseUrl: '/workers', targetChannels: TargetChannels.js)
 class FibService {
   @squadronMethod
   dc.Future<dc.int> fibonacci(dc.int i) async => _fib(i);

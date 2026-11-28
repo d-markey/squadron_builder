@@ -2,120 +2,120 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart' as sq;
 
 sq.EntryPoint $getTestParameterLessActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestReqPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptDefPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullDefPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestReqPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptDefPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullDefPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestReqPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptDefPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullDefPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
-sq.EntryPoint $getTestOptNullNamedActivator(sq.SquadronPlatformType platform) =>
+sq.EntryPoint $getTestOptNullNamedActivator(sq.WorkerChannelType channelType) =>
     throw UnimplementedError();
 
-sq.EntryPoint $getTestOptDefNamedActivator(sq.SquadronPlatformType platform) =>
+sq.EntryPoint $getTestOptDefNamedActivator(sq.WorkerChannelType channelType) =>
     throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullDefNamedActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptDefNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullDefNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
-sq.EntryPoint $getTestTypedDataActivator(sq.SquadronPlatformType platform) =>
+sq.EntryPoint $getTestTypedDataActivator(sq.WorkerChannelType channelType) =>
     throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptDefNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullDefNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestPrefixedImportTypeActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
 sq.EntryPoint $getTestOptNullDefNamedPrivateNonFinalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
-sq.EntryPoint $getTestInstallableActivator(sq.SquadronPlatformType platform) =>
+sq.EntryPoint $getTestInstallableActivator(sq.WorkerChannelType channelType) =>
     throw UnimplementedError();
 
-sq.EntryPoint $getTestRecordTypesActivator(sq.SquadronPlatformType platform) =>
+sq.EntryPoint $getTestRecordTypesActivator(sq.WorkerChannelType channelType) =>
     throw UnimplementedError();
 
 sq.EntryPoint $getTestRequiredSuperParamActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) => throw UnimplementedError();
 
-sq.EntryPoint $getTestBigIntActivator(sq.SquadronPlatformType platform) =>
+sq.EntryPoint $getTestBigIntActivator(sq.WorkerChannelType channelType) =>
     throw UnimplementedError();
 
-sq.EntryPoint $getTestCustomDataActivator(sq.SquadronPlatformType platform) =>
+sq.EntryPoint $getTestCustomDataActivator(sq.WorkerChannelType channelType) =>
     throw UnimplementedError();

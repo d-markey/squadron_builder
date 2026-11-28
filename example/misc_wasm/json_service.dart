@@ -10,7 +10,7 @@ import 'generated/json_service.activator.g.dart';
 
 part 'generated/json_service.worker.g.dart';
 
-@sq.SquadronService(targetPlatform: sq.TargetPlatform.wasm)
+@sq.SquadronService(targetChannels: sq.TargetChannels.wasm)
 class JsonService {
   @sq.squadronMethod
   Future<dynamic> decode(String source) async => jsonDecode(source);

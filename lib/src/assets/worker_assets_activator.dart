@@ -32,7 +32,7 @@ extension ActivatorExt on WorkerAssets {
       codeEvent.add(
         output,
         unimpl(
-          '$TEntryPoint \$get$_serviceActivator($TSquadronPlatformType platform)',
+          '$TEntryPoint \$get$_serviceActivator($TWorkerChannelType channelType)',
         ),
       );
     }
@@ -46,7 +46,7 @@ extension ActivatorExt on WorkerAssets {
       codeEvent.importDartCore(output, _dartCoreAlias);
       codeEvent.import(output, codeEvent.buildStep.inputId);
       codeEvent.addWebEntryPoint(output, '''/// Web entry point for $_name
-           $_run($_serviceInitializer);
+           $_runWorkerService($_serviceInitializer);
         ''');
 
       final baseWorkerUrl = _service.baseUrl.isEmpty
@@ -60,26 +60,34 @@ extension ActivatorExt on WorkerAssets {
       if (_service.js && _service.wasm) {
         codeEvent.add(
           output,
-          '''$TEntryPoint \$get$_serviceActivator($TSquadronPlatformType platform) {
-             if (platform.isJs) {
-               return $TSquadron.uri('$baseWorkerUrl.js$version');
-             } else if (platform.isWasm) {
-               return $TSquadron.uri('$baseWorkerUrl.wasm$version');
+          '''const \$${_name}JsEntryPoint = $TWebEntryPoint('$baseWorkerUrl.js$version');
+             const \$${_name}WasmEntryPoint = $TWebEntryPoint('$baseWorkerUrl.wasm$version');
+
+             $TEntryPoint \$get$_serviceActivator($TWorkerChannelType channelType) {
+             if (channelType.isJs) {
+               return \$${_name}JsEntryPoint;
+             } else if (channelType.isWasm) {
+               return \$${_name}WasmEntryPoint;
              } else {
-               throw $TUnsupportedError('\${platform.label} not supported.');
+               throw $TUnsupportedError('\${channelType.label} not supported.');
              }
            }
         ''',
         );
       } else {
         final ext = _service.wasm ? 'wasm' : 'js';
+        final epName = _service.wasm
+            ? '\$${_name}WasmEntryPoint'
+            : '\$${_name}JsEntryPoint';
         codeEvent.add(
           output,
-          '''$TEntryPoint \$get$_serviceActivator($TSquadronPlatformType platform) {
-             if (platform.isWeb) {
-               return $TSquadron.uri('$baseWorkerUrl.$ext$version');
+          '''const $epName = $TWebEntryPoint('$baseWorkerUrl.$ext$version');
+
+             $TEntryPoint \$get$_serviceActivator($TWorkerChannelType channelType) {
+             if (channelType.isWeb) {
+               return $epName;
              } else {
-               throw $TUnsupportedError('\${platform.label} not supported.');
+               throw $TUnsupportedError('\${channelType.label} not supported.');
              }
            }
         ''',
@@ -96,19 +104,36 @@ extension ActivatorExt on WorkerAssets {
       codeEvent.importDartCore(output, _dartCoreAlias);
       codeEvent.import(output, codeEvent.buildStep.inputId);
 
-      codeEvent.add(output, '''void _start\$$_name($TWorkerRequest command) {
-             /// VM entry point for $_name
-             $_run($_serviceInitializer, command);
-           } 
+      final ipcEntryPoint = StringBuffer();
+      if (_service.ipc) {
+        codeEvent.importSquadronProcessRunner(output, _squadronAlias);
+        ipcEntryPoint.writeln('''
+          const \$${_name}IpcEntryPoint = $TIpcEntryPoint('${_service.process}');
+        
+          void main() {
+            /// IPC entry point for $_name
+            $_runWorkerProcess($_serviceInitializer);
+          }''');
+      }
 
-           $TEntryPoint \$get$_serviceActivator($TSquadronPlatformType platform) {
-             if (platform.isVm) {
-               return _start\$$_name;
-             } else {
-               throw $TUnsupportedError('\${platform.label} not supported.');
-             }
-           }
-        ''');
+      codeEvent.add(output, '''$ipcEntryPoint
+
+          const \$${_name}VmEntryPoint = $TInProcEntryPoint(_start\$$_name);
+
+          void _start\$$_name($TWorkerRequest command) {
+            /// VM entry point for $_name
+            $_runWorkerService($_serviceInitializer, command);
+          } 
+
+          $TEntryPoint \$get$_serviceActivator($TWorkerChannelType channelType) {
+            if (channelType.isInProc) {
+              return \$${_name}VmEntryPoint;
+            } else if (channelType.isIpc) {
+              ${_service.ipc ? 'return \$${_name}IpcEntryPoint;' : 'throw $TUnsupportedError(\'IPC not supported.\');'}
+            } else {
+              throw $TUnsupportedError('\${channelType.label} not supported.');
+            }
+          }''');
     }
   }
 }

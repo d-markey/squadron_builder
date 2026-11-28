@@ -11,7 +11,7 @@ import 'shared_service.dart';
 
 part 'generated/service.worker.g.dart';
 
-@sq.vmService
+@sq.inProcService
 class Service {
   Service({@sq.sharedService this.sharedService});
 

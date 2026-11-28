@@ -11,13 +11,15 @@ import '../int_service.dart';
 
 void _start$IntService(WorkerRequest command) {
   /// VM entry point for IntService
-  run($IntServiceInitializer, command);
+  runWorkerService($IntServiceInitializer, command);
 }
 
-EntryPoint $getIntServiceActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$IntService;
+const $IntServiceVmEntryPoint = InProcEntryPoint(_start$IntService);
+
+EntryPoint $getIntServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $IntServiceVmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

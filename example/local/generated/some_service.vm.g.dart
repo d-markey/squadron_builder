@@ -2,22 +2,26 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
 
 import '../some_service.dart';
 
+const $SomeServiceVmEntryPoint = InProcEntryPoint(_start$SomeService);
+
 void _start$SomeService(WorkerRequest command) {
   /// VM entry point for SomeService
-  run($SomeServiceInitializer, command);
+  runWorkerService($SomeServiceInitializer, command);
 }
 
-EntryPoint $getSomeServiceActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$SomeService;
+EntryPoint $getSomeServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $SomeServiceVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

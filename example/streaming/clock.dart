@@ -12,7 +12,7 @@ import 'log.dart';
 
 part 'generated/clock.worker.g.dart';
 
-@SquadronService(targetPlatform: TargetPlatform.all)
+@SquadronService(targetChannels: TargetChannels.all)
 class Clock {
   @squadronMethod
   Stream<int> infiniteClock({int periodInMs = 1000, ConsoleColor? color}) {

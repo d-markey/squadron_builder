@@ -2,7 +2,7 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart' as sq;
@@ -11,554 +11,644 @@ import '../test_services.dart';
 
 void main() {
   /// Web entry point for TestParameterLess
-  sq.run($TestParameterLessInitializer);
+  sq.runWorkerService($TestParameterLessInitializer);
 
   /// Web entry point for TestReqPositional
-  sq.run($TestReqPositionalInitializer);
+  sq.runWorkerService($TestReqPositionalInitializer);
 
   /// Web entry point for TestOptNullPositional
-  sq.run($TestOptNullPositionalInitializer);
+  sq.runWorkerService($TestOptNullPositionalInitializer);
 
   /// Web entry point for TestOptDefPositional
-  sq.run($TestOptDefPositionalInitializer);
+  sq.runWorkerService($TestOptDefPositionalInitializer);
 
   /// Web entry point for TestOptNullDefPositional
-  sq.run($TestOptNullDefPositionalInitializer);
+  sq.runWorkerService($TestOptNullDefPositionalInitializer);
 
   /// Web entry point for TestReqPositionalField
-  sq.run($TestReqPositionalFieldInitializer);
+  sq.runWorkerService($TestReqPositionalFieldInitializer);
 
   /// Web entry point for TestOptNullPositionalField
-  sq.run($TestOptNullPositionalFieldInitializer);
+  sq.runWorkerService($TestOptNullPositionalFieldInitializer);
 
   /// Web entry point for TestOptDefPositionalField
-  sq.run($TestOptDefPositionalFieldInitializer);
+  sq.runWorkerService($TestOptDefPositionalFieldInitializer);
 
   /// Web entry point for TestOptNullDefPositionalField
-  sq.run($TestOptNullDefPositionalFieldInitializer);
+  sq.runWorkerService($TestOptNullDefPositionalFieldInitializer);
 
   /// Web entry point for TestReqPositionalPrivateField
-  sq.run($TestReqPositionalPrivateFieldInitializer);
+  sq.runWorkerService($TestReqPositionalPrivateFieldInitializer);
 
   /// Web entry point for TestOptNullPositionalPrivateField
-  sq.run($TestOptNullPositionalPrivateFieldInitializer);
+  sq.runWorkerService($TestOptNullPositionalPrivateFieldInitializer);
 
   /// Web entry point for TestOptDefPositionalPrivateField
-  sq.run($TestOptDefPositionalPrivateFieldInitializer);
+  sq.runWorkerService($TestOptDefPositionalPrivateFieldInitializer);
 
   /// Web entry point for TestOptNullDefPositionalPrivateField
-  sq.run($TestOptNullDefPositionalPrivateFieldInitializer);
+  sq.runWorkerService($TestOptNullDefPositionalPrivateFieldInitializer);
 
   /// Web entry point for TestOptNullNamed
-  sq.run($TestOptNullNamedInitializer);
+  sq.runWorkerService($TestOptNullNamedInitializer);
 
   /// Web entry point for TestOptDefNamed
-  sq.run($TestOptDefNamedInitializer);
+  sq.runWorkerService($TestOptDefNamedInitializer);
 
   /// Web entry point for TestOptNullDefNamed
-  sq.run($TestOptNullDefNamedInitializer);
+  sq.runWorkerService($TestOptNullDefNamedInitializer);
 
   /// Web entry point for TestOptNullNamedField
-  sq.run($TestOptNullNamedFieldInitializer);
+  sq.runWorkerService($TestOptNullNamedFieldInitializer);
 
   /// Web entry point for TestOptDefNamedField
-  sq.run($TestOptDefNamedFieldInitializer);
+  sq.runWorkerService($TestOptDefNamedFieldInitializer);
 
   /// Web entry point for TestOptNullDefNamedField
-  sq.run($TestOptNullDefNamedFieldInitializer);
+  sq.runWorkerService($TestOptNullDefNamedFieldInitializer);
 
   /// Web entry point for TestTypedData
-  sq.run($TestTypedDataInitializer);
+  sq.runWorkerService($TestTypedDataInitializer);
 
   /// Web entry point for TestOptNullNamedPrivateField
-  sq.run($TestOptNullNamedPrivateFieldInitializer);
+  sq.runWorkerService($TestOptNullNamedPrivateFieldInitializer);
 
   /// Web entry point for TestOptDefNamedPrivateField
-  sq.run($TestOptDefNamedPrivateFieldInitializer);
+  sq.runWorkerService($TestOptDefNamedPrivateFieldInitializer);
 
   /// Web entry point for TestOptNullDefNamedPrivateField
-  sq.run($TestOptNullDefNamedPrivateFieldInitializer);
+  sq.runWorkerService($TestOptNullDefNamedPrivateFieldInitializer);
 
   /// Web entry point for TestPrefixedImportType
-  sq.run($TestPrefixedImportTypeInitializer);
+  sq.runWorkerService($TestPrefixedImportTypeInitializer);
 
   /// Web entry point for TestOptNullDefNamedPrivateNonFinalField
-  sq.run($TestOptNullDefNamedPrivateNonFinalFieldInitializer);
+  sq.runWorkerService($TestOptNullDefNamedPrivateNonFinalFieldInitializer);
 
   /// Web entry point for TestInstallable
-  sq.run($TestInstallableInitializer);
+  sq.runWorkerService($TestInstallableInitializer);
 
   /// Web entry point for TestRecordTypes
-  sq.run($TestRecordTypesInitializer);
+  sq.runWorkerService($TestRecordTypesInitializer);
 
   /// Web entry point for TestRequiredSuperParam
-  sq.run($TestRequiredSuperParamInitializer);
+  sq.runWorkerService($TestRequiredSuperParamInitializer);
 
   /// Web entry point for TestBigInt
-  sq.run($TestBigIntInitializer);
+  sq.runWorkerService($TestBigIntInitializer);
 
   /// Web entry point for TestCustomData
-  sq.run($TestCustomDataInitializer);
+  sq.runWorkerService($TestCustomDataInitializer);
 }
 
-sq.EntryPoint $getTestParameterLessActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestParameterLessJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestParameterLessWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestParameterLessActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestParameterLessJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestParameterLessWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestReqPositionalActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestReqPositionalJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestReqPositionalWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestReqPositionalActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestReqPositionalJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestReqPositionalWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullPositionalJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullPositionalWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullPositionalJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullPositionalWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefPositionalJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptDefPositionalWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptDefPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptDefPositionalJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptDefPositionalWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefPositionalJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullDefPositionalWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullDefPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullDefPositionalJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullDefPositionalWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestReqPositionalFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestReqPositionalFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestReqPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestReqPositionalFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestReqPositionalFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullPositionalFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullPositionalFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullPositionalFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullPositionalFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefPositionalFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptDefPositionalFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptDefPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptDefPositionalFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptDefPositionalFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefPositionalFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullDefPositionalFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullDefPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullDefPositionalFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullDefPositionalFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestReqPositionalPrivateFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestReqPositionalPrivateFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestReqPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestReqPositionalPrivateFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestReqPositionalPrivateFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullPositionalPrivateFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullPositionalPrivateFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullPositionalPrivateFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullPositionalPrivateFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefPositionalPrivateFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptDefPositionalPrivateFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptDefPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptDefPositionalPrivateFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptDefPositionalPrivateFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefPositionalPrivateFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullDefPositionalPrivateFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullDefPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullDefPositionalPrivateFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullDefPositionalPrivateFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestOptNullNamedActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestOptNullNamedJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullNamedWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestOptNullNamedActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestOptNullNamedJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullNamedWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestOptDefNamedActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestOptDefNamedJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptDefNamedWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestOptDefNamedActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestOptDefNamedJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptDefNamedWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullDefNamedWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullDefNamedActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullDefNamedJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullDefNamedWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullNamedFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullNamedFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullNamedFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullNamedFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefNamedFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptDefNamedFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptDefNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptDefNamedFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptDefNamedFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullDefNamedFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullDefNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullDefNamedFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullDefNamedFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestTypedDataActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestTypedDataJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestTypedDataWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestTypedDataActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestTypedDataJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestTypedDataWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullNamedPrivateFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullNamedPrivateFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullNamedPrivateFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullNamedPrivateFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefNamedPrivateFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptDefNamedPrivateFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptDefNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptDefNamedPrivateFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptDefNamedPrivateFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedPrivateFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullDefNamedPrivateFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullDefNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullDefNamedPrivateFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullDefNamedPrivateFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestPrefixedImportTypeJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestPrefixedImportTypeWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestPrefixedImportTypeActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestPrefixedImportTypeJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestPrefixedImportTypeWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedPrivateNonFinalFieldJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestOptNullDefNamedPrivateNonFinalFieldWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestOptNullDefNamedPrivateNonFinalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestOptNullDefNamedPrivateNonFinalFieldJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestOptNullDefNamedPrivateNonFinalFieldWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestInstallableActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestInstallableJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestInstallableWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestInstallableActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestInstallableJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestInstallableWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestRecordTypesActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestRecordTypesJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestRecordTypesWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestRecordTypesActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestRecordTypesJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestRecordTypesWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestRequiredSuperParamJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestRequiredSuperParamWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
 
 sq.EntryPoint $getTestRequiredSuperParamActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+  if (channelType.isJs) {
+    return $TestRequiredSuperParamJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestRequiredSuperParamWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestBigIntActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestBigIntJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestBigIntWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestBigIntActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestBigIntJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestBigIntWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
-sq.EntryPoint $getTestCustomDataActivator(sq.SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.js',
-    );
-  } else if (platform.isWasm) {
-    return sq.Squadron.uri(
-      'example/test/generated/test_services.web.g.dart.wasm',
-    );
+const $TestCustomDataJsEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.js',
+);
+const $TestCustomDataWasmEntryPoint = sq.WebEntryPoint(
+  'example/test/generated/test_services.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getTestCustomDataActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $TestCustomDataJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $TestCustomDataWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

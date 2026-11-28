@@ -11,7 +11,7 @@ import 'marshalers.dart';
 
 part 'generated/fibonacci_service.worker.g.dart';
 
-@SquadronService(targetPlatform: TargetPlatform.vm)
+@SquadronService(targetChannels: TargetChannels.ipc)
 class FibonacciService {
   FibonacciService({bool trace = false})
     : _logger = trace

@@ -2,22 +2,26 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart' as sq;
 
 import '../json_service.dart';
 
+const $JsonServiceVmEntryPoint = sq.InProcEntryPoint(_start$JsonService);
+
 void _start$JsonService(sq.WorkerRequest command) {
   /// VM entry point for JsonService
-  sq.run($JsonServiceInitializer, command);
+  sq.runWorkerService($JsonServiceInitializer, command);
 }
 
-sq.EntryPoint $getJsonServiceActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$JsonService;
+sq.EntryPoint $getJsonServiceActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $JsonServiceVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

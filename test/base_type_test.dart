@@ -38,7 +38,7 @@ void main() async {
 
         expectOutputContains(buildResult.vm, buildResult, {
           'void _start\$IntService(WorkerRequest command)',
-          'EntryPoint \$getIntServiceActivator(SquadronPlatformType platform)',
+          'EntryPoint \$getIntServiceActivator(WorkerChannelType channelType)',
         });
 
         expectOutputContains(buildResult.activator, buildResult, {
@@ -79,7 +79,7 @@ void main() async {
 
         expectOutputContains(buildResult.vm, buildResult, {
           'void _start\$IntService(WorkerRequest command)',
-          'EntryPoint \$getIntServiceActivator(SquadronPlatformType platform)',
+          'EntryPoint \$getIntServiceActivator(WorkerChannelType channelType)',
         });
 
         expectOutputContains(buildResult.activator, buildResult, {
@@ -125,12 +125,12 @@ void main() async {
 
         expectOutputContains(buildResult.vm, buildResult, {
           'void _start\$DateTimeService(WorkerRequest command)',
-          'EntryPoint \$getDateTimeServiceActivator(SquadronPlatformType platform)',
+          'EntryPoint \$getDateTimeServiceActivator(WorkerChannelType channelType)',
         });
 
         expectOutputContains(buildResult.web, buildResult, {
           'void main()',
-          'EntryPoint \$getDateTimeServiceActivator(SquadronPlatformType platform)',
+          'EntryPoint \$getDateTimeServiceActivator(WorkerChannelType channelType)',
           'datetime_service.web.g.dart.js?v=1',
         });
 

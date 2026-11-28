@@ -2,7 +2,7 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart' as sq;
@@ -11,15 +11,17 @@ import '../json_service.dart';
 
 void main() {
   /// Web entry point for JsonService
-  sq.run($JsonServiceInitializer);
+  sq.runWorkerService($JsonServiceInitializer);
 }
 
-sq.EntryPoint $getJsonServiceActivator(sq.SquadronPlatformType platform) {
-  if (platform.isWeb) {
-    return sq.Squadron.uri(
-      'example/misc_wasm/generated/json_service.web.g.dart.wasm',
-    );
+const $JsonServiceWasmEntryPoint = sq.WebEntryPoint(
+  'example/misc_wasm/generated/json_service.web.g.dart.wasm',
+);
+
+sq.EntryPoint $getJsonServiceActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isWeb) {
+    return $JsonServiceWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

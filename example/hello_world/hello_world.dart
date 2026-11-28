@@ -9,7 +9,9 @@ import 'generated/hello_world.activator.g.dart';
 
 part 'generated/hello_world.worker.g.dart';
 
-@SquadronService(baseUrl: '~/workers', targetPlatform: TargetPlatform.all)
+@inProcService
+@SquadronService.ipc(process: '~/generated/hello_world.vm.g.dart')
+@SquadronService.web(baseUrl: '~/workers')
 base class HelloWorld {
   @SquadronMethod(withContext: true)
   FutureOr<String> sayHello([String? name]) {

@@ -10,7 +10,7 @@ import 'thread_identity_service.dart' as id;
 
 part 'generated/some_service.worker.g.dart';
 
-@SquadronService.vm()
+@SquadronService.inProc()
 class SomeService {
   SomeService({@sharedService this.threadIdService});
 

@@ -11,7 +11,7 @@ import 'generated/data_service.activator.g.dart';
 
 part 'generated/data_service.worker.g.dart';
 
-@SquadronService(targetPlatform: TargetPlatform.wasm)
+@SquadronService(targetChannels: TargetChannels.wasm)
 class DataService {
   @squadronMethod
   FutureOr<Data> doSomething(Data input) =>

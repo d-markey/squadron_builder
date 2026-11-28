@@ -118,7 +118,7 @@ base class IntServiceWorker extends Worker
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
-         $IntServiceActivator(Squadron.platformType),
+         $IntServiceActivator(Squadron.channelType),
          threadHook: threadHook,
          exceptionManager: exceptionManager,
        );
@@ -128,7 +128,7 @@ base class IntServiceWorker extends Worker
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
-         $IntServiceActivator(SquadronPlatformType.vm),
+         $IntServiceActivator(WorkerChannelType.inproc),
          threadHook: threadHook,
          exceptionManager: exceptionManager,
        );

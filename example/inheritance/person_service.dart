@@ -10,7 +10,7 @@ import 'persons.dart';
 
 part 'generated/person_service.worker.g.dart';
 
-@SquadronService(baseUrl: '~/workers', targetPlatform: TargetPlatform.all)
+@SquadronService(baseUrl: '~/workers', targetChannels: TargetChannels.all)
 class PersonService {
   @squadronMethod
   FutureOr<Employee?> asEmployee(Person p) => (p is Employee) ? p : null;

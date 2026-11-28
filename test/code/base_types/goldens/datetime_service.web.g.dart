@@ -11,19 +11,22 @@ import '../datetime_service.dart';
 
 void main() {
   /// Web entry point for DateTimeService
-  run($DateTimeServiceInitializer);
+  runWorkerService($DateTimeServiceInitializer);
 }
 
-EntryPoint $getDateTimeServiceActivator(SquadronPlatformType platform) {
-  if (platform.isJs) {
-    return Squadron.uri(
-      'test/code/base_types/goldens/datetime_service.web.g.dart.js?v=1',
-    );
-  } else if (platform.isWasm) {
-    return Squadron.uri(
-      'test/code/base_types/goldens/datetime_service.web.g.dart.wasm?v=1',
-    );
+const $DateTimeServiceJsEntryPoint = WebEntryPoint(
+  'test/code/base_types/goldens/datetime_service.web.g.dart.js?v=1',
+);
+const $DateTimeServiceWasmEntryPoint = WebEntryPoint(
+  'test/code/base_types/goldens/datetime_service.web.g.dart.wasm?v=1',
+);
+
+EntryPoint $getDateTimeServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isJs) {
+    return $DateTimeServiceJsEntryPoint;
+  } else if (channelType.isWasm) {
+    return $DateTimeServiceWasmEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

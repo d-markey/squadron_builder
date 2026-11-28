@@ -6,7 +6,12 @@ mixin _ImportedTypesMixin {
   TypeManager get typeManager;
 
   late final _squadronAlias = typeManager.squadronAlias;
-  late final _run = _squadronAlias.isEmpty ? 'run' : '$_squadronAlias.run';
+  late final _runWorkerService = _squadronAlias.isEmpty
+      ? 'runWorkerService'
+      : '$_squadronAlias.runWorkerService';
+  late final _runWorkerProcess = _squadronAlias.isEmpty
+      ? 'runWorkerProcess'
+      : '$_squadronAlias.runWorkerProcess';
 
   late final _dartCoreAlias = typeManager.dartCoreAlias;
   late final override_ = _dartCoreAlias.isEmpty
@@ -19,8 +24,12 @@ mixin _ImportedTypesMixin {
   late final TWorkerService = typeManager.TWorkerService;
   late final TWorkerRequest = typeManager.TWorkerRequest;
   late final TEntryPoint = typeManager.TEntryPoint;
+  late final TInProcEntryPoint = typeManager.TInProcEntryPoint;
+  late final TIpcEntryPoint = typeManager.TIpcEntryPoint;
+  late final TWebEntryPoint = typeManager.TWebEntryPoint;
   late final TSquadron = typeManager.TSquadron;
   late final TSquadronPlatformType = typeManager.TSquadronPlatformType;
+  late final TWorkerChannelType = typeManager.TWorkerChannelType;
   late final TPlatformThreadHook = typeManager.TPlatformThreadHook;
   late final TExceptionManager = typeManager.TExceptionManager;
   late final TInvoker = typeManager.TInvoker;
@@ -38,6 +47,7 @@ mixin _ImportedTypesMixin {
   late final TConcurrencySettings = typeManager.TConcurrencySettings;
 
   late final TReleasable = typeManager.TReleasable;
+  late final TDeprecated = typeManager.TDeprecated;
   late final TCancelationToken = typeManager.TCancelationToken;
   late final TLogger = typeManager.TLogger;
 

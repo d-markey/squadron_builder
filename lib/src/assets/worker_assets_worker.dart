@@ -77,13 +77,21 @@ extension on WorkerAssets {
     final additionalArgs =
         '${threadHook.namedArgument()}, ${exceptionManager.namedArgument()}';
 
-    final args = '$_serviceActivator($TSquadron.platformType), $additionalArgs';
+    final args = '$_serviceActivator($TSquadron.channelType), $additionalArgs';
     final vmArgs =
-        '$_serviceActivator($TSquadronPlatformType.vm), $additionalArgs';
+        '$_serviceActivator($TWorkerChannelType.inProc), $additionalArgs';
     final jsArgs =
-        '$_serviceActivator($TSquadronPlatformType.js), $additionalArgs';
+        '$_serviceActivator($TWorkerChannelType.js), $additionalArgs';
     final wasmArgs =
-        '$_serviceActivator($TSquadronPlatformType.wasm), $additionalArgs';
+        '$_serviceActivator($TWorkerChannelType.wasm), $additionalArgs';
+
+    final workerIpcParams = _service.parameters.clone();
+    final ipcProcess = workerIpcParams.addOptional('process', TString);
+    workerIpcParams.addOptional('threadHook', TPlatformThreadHook);
+    workerIpcParams.addOptional('exceptionManager', TExceptionManager);
+
+    final ipcArgs =
+        '${ipcProcess.name} == null ? \$$_serviceActivator($TWorkerChannelType.ipc) : $TIpcEntryPoint(${ipcProcess.name}), $additionalArgs';
 
     final worker = finalizable ? '_\$$_worker' : _worker;
 
@@ -95,7 +103,11 @@ extension on WorkerAssets {
           // ignore: use_super_parameters
           $worker($workerParams) : $setStartArgs super(\$$args);
 
-          ${_service.vm ? '// ignore: use_super_parameters\n$worker.vm($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use $worker.inProc() instead\')\n// ignore: use_super_parameters\n$worker.vm($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
+
+          ${_service.inProc ? '// ignore: use_super_parameters\n$worker.inProc($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
+
+          ${_service.ipc ? '// ignore: use_super_parameters\n$worker.ipc($workerIpcParams) : $setStartArgs super($ipcArgs);' : ''}
 
           ${_service.js ? '// ignore: use_super_parameters\n$worker.js($workerParams) : $setStartArgs super(\$$jsArgs);' : ''}
 
@@ -125,7 +137,11 @@ extension on WorkerAssets {
 
           $_worker(${workerParams.toStringNoFields()}) : this._($worker(${workerParams.asArguments()}));
 
-          ${_service.vm ? '$_worker.vm(${workerParams.toStringNoFields()}) : this._($worker.vm(${workerParams.asArguments()}));' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use $_worker.inProc() instead\')$_worker.vm(${workerParams.toStringNoFields()}) : this._($worker.inProc(${workerParams.asArguments()}));' : ''}
+
+          ${_service.inProc ? '$_worker.inProc(${workerParams.toStringNoFields()}) : this._($worker.inProc(${workerParams.asArguments()}));' : ''}
+
+          ${_service.ipc ? '$_worker.ipc(${workerIpcParams.toStringNoFields()}) : this._($worker.ipc(${workerIpcParams.asArguments()}));' : ''}
 
           ${_service.js ? '$_worker.js(${workerParams.toStringNoFields()}) : this._($worker.js(${workerParams.asArguments()}));' : ''}
 

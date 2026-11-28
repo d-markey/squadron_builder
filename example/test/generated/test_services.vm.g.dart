@@ -2,441 +2,620 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart' as sq;
 
 import '../test_services.dart';
 
+const $TestParameterLessVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestParameterLess,
+);
+
 void _start$TestParameterLess(sq.WorkerRequest command) {
   /// VM entry point for TestParameterLess
-  sq.run($TestParameterLessInitializer, command);
+  sq.runWorkerService($TestParameterLessInitializer, command);
 }
 
-sq.EntryPoint $getTestParameterLessActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestParameterLess;
+sq.EntryPoint $getTestParameterLessActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestParameterLessVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestReqPositionalVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestReqPositional,
+);
 
 void _start$TestReqPositional(sq.WorkerRequest command) {
   /// VM entry point for TestReqPositional
-  sq.run($TestReqPositionalInitializer, command);
+  sq.runWorkerService($TestReqPositionalInitializer, command);
 }
 
-sq.EntryPoint $getTestReqPositionalActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestReqPositional;
+sq.EntryPoint $getTestReqPositionalActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestReqPositionalVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullPositionalVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullPositional,
+);
 
 void _start$TestOptNullPositional(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullPositional
-  sq.run($TestOptNullPositionalInitializer, command);
+  sq.runWorkerService($TestOptNullPositionalInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullPositional;
+  if (channelType.isInProc) {
+    return $TestOptNullPositionalVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefPositionalVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptDefPositional,
+);
 
 void _start$TestOptDefPositional(sq.WorkerRequest command) {
   /// VM entry point for TestOptDefPositional
-  sq.run($TestOptDefPositionalInitializer, command);
+  sq.runWorkerService($TestOptDefPositionalInitializer, command);
 }
 
 sq.EntryPoint $getTestOptDefPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptDefPositional;
+  if (channelType.isInProc) {
+    return $TestOptDefPositionalVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefPositionalVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullDefPositional,
+);
 
 void _start$TestOptNullDefPositional(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullDefPositional
-  sq.run($TestOptNullDefPositionalInitializer, command);
+  sq.runWorkerService($TestOptNullDefPositionalInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullDefPositionalActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullDefPositional;
+  if (channelType.isInProc) {
+    return $TestOptNullDefPositionalVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestReqPositionalFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestReqPositionalField,
+);
 
 void _start$TestReqPositionalField(sq.WorkerRequest command) {
   /// VM entry point for TestReqPositionalField
-  sq.run($TestReqPositionalFieldInitializer, command);
+  sq.runWorkerService($TestReqPositionalFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestReqPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestReqPositionalField;
+  if (channelType.isInProc) {
+    return $TestReqPositionalFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullPositionalFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullPositionalField,
+);
 
 void _start$TestOptNullPositionalField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullPositionalField
-  sq.run($TestOptNullPositionalFieldInitializer, command);
+  sq.runWorkerService($TestOptNullPositionalFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullPositionalField;
+  if (channelType.isInProc) {
+    return $TestOptNullPositionalFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefPositionalFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptDefPositionalField,
+);
 
 void _start$TestOptDefPositionalField(sq.WorkerRequest command) {
   /// VM entry point for TestOptDefPositionalField
-  sq.run($TestOptDefPositionalFieldInitializer, command);
+  sq.runWorkerService($TestOptDefPositionalFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptDefPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptDefPositionalField;
+  if (channelType.isInProc) {
+    return $TestOptDefPositionalFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefPositionalFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullDefPositionalField,
+);
 
 void _start$TestOptNullDefPositionalField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullDefPositionalField
-  sq.run($TestOptNullDefPositionalFieldInitializer, command);
+  sq.runWorkerService($TestOptNullDefPositionalFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullDefPositionalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullDefPositionalField;
+  if (channelType.isInProc) {
+    return $TestOptNullDefPositionalFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestReqPositionalPrivateFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestReqPositionalPrivateField,
+);
 
 void _start$TestReqPositionalPrivateField(sq.WorkerRequest command) {
   /// VM entry point for TestReqPositionalPrivateField
-  sq.run($TestReqPositionalPrivateFieldInitializer, command);
+  sq.runWorkerService($TestReqPositionalPrivateFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestReqPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestReqPositionalPrivateField;
+  if (channelType.isInProc) {
+    return $TestReqPositionalPrivateFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullPositionalPrivateFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullPositionalPrivateField,
+);
 
 void _start$TestOptNullPositionalPrivateField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullPositionalPrivateField
-  sq.run($TestOptNullPositionalPrivateFieldInitializer, command);
+  sq.runWorkerService($TestOptNullPositionalPrivateFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullPositionalPrivateField;
+  if (channelType.isInProc) {
+    return $TestOptNullPositionalPrivateFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefPositionalPrivateFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptDefPositionalPrivateField,
+);
 
 void _start$TestOptDefPositionalPrivateField(sq.WorkerRequest command) {
   /// VM entry point for TestOptDefPositionalPrivateField
-  sq.run($TestOptDefPositionalPrivateFieldInitializer, command);
+  sq.runWorkerService($TestOptDefPositionalPrivateFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptDefPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptDefPositionalPrivateField;
+  if (channelType.isInProc) {
+    return $TestOptDefPositionalPrivateFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefPositionalPrivateFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullDefPositionalPrivateField,
+);
 
 void _start$TestOptNullDefPositionalPrivateField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullDefPositionalPrivateField
-  sq.run($TestOptNullDefPositionalPrivateFieldInitializer, command);
+  sq.runWorkerService(
+    $TestOptNullDefPositionalPrivateFieldInitializer,
+    command,
+  );
 }
 
 sq.EntryPoint $getTestOptNullDefPositionalPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullDefPositionalPrivateField;
+  if (channelType.isInProc) {
+    return $TestOptNullDefPositionalPrivateFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullNamedVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullNamed,
+);
 
 void _start$TestOptNullNamed(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullNamed
-  sq.run($TestOptNullNamedInitializer, command);
+  sq.runWorkerService($TestOptNullNamedInitializer, command);
 }
 
-sq.EntryPoint $getTestOptNullNamedActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestOptNullNamed;
+sq.EntryPoint $getTestOptNullNamedActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestOptNullNamedVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefNamedVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptDefNamed,
+);
 
 void _start$TestOptDefNamed(sq.WorkerRequest command) {
   /// VM entry point for TestOptDefNamed
-  sq.run($TestOptDefNamedInitializer, command);
+  sq.runWorkerService($TestOptDefNamedInitializer, command);
 }
 
-sq.EntryPoint $getTestOptDefNamedActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestOptDefNamed;
+sq.EntryPoint $getTestOptDefNamedActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestOptDefNamedVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullDefNamed,
+);
 
 void _start$TestOptNullDefNamed(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullDefNamed
-  sq.run($TestOptNullDefNamedInitializer, command);
+  sq.runWorkerService($TestOptNullDefNamedInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullDefNamedActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullDefNamed;
+  if (channelType.isInProc) {
+    return $TestOptNullDefNamedVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullNamedFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullNamedField,
+);
 
 void _start$TestOptNullNamedField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullNamedField
-  sq.run($TestOptNullNamedFieldInitializer, command);
+  sq.runWorkerService($TestOptNullNamedFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullNamedField;
+  if (channelType.isInProc) {
+    return $TestOptNullNamedFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefNamedFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptDefNamedField,
+);
 
 void _start$TestOptDefNamedField(sq.WorkerRequest command) {
   /// VM entry point for TestOptDefNamedField
-  sq.run($TestOptDefNamedFieldInitializer, command);
+  sq.runWorkerService($TestOptDefNamedFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptDefNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptDefNamedField;
+  if (channelType.isInProc) {
+    return $TestOptDefNamedFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullDefNamedField,
+);
 
 void _start$TestOptNullDefNamedField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullDefNamedField
-  sq.run($TestOptNullDefNamedFieldInitializer, command);
+  sq.runWorkerService($TestOptNullDefNamedFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullDefNamedFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullDefNamedField;
+  if (channelType.isInProc) {
+    return $TestOptNullDefNamedFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestTypedDataVmEntryPoint = sq.InProcEntryPoint(_start$TestTypedData);
 
 void _start$TestTypedData(sq.WorkerRequest command) {
   /// VM entry point for TestTypedData
-  sq.run($TestTypedDataInitializer, command);
+  sq.runWorkerService($TestTypedDataInitializer, command);
 }
 
-sq.EntryPoint $getTestTypedDataActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestTypedData;
+sq.EntryPoint $getTestTypedDataActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestTypedDataVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullNamedPrivateFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullNamedPrivateField,
+);
 
 void _start$TestOptNullNamedPrivateField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullNamedPrivateField
-  sq.run($TestOptNullNamedPrivateFieldInitializer, command);
+  sq.runWorkerService($TestOptNullNamedPrivateFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullNamedPrivateField;
+  if (channelType.isInProc) {
+    return $TestOptNullNamedPrivateFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptDefNamedPrivateFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptDefNamedPrivateField,
+);
 
 void _start$TestOptDefNamedPrivateField(sq.WorkerRequest command) {
   /// VM entry point for TestOptDefNamedPrivateField
-  sq.run($TestOptDefNamedPrivateFieldInitializer, command);
+  sq.runWorkerService($TestOptDefNamedPrivateFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptDefNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptDefNamedPrivateField;
+  if (channelType.isInProc) {
+    return $TestOptDefNamedPrivateFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedPrivateFieldVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestOptNullDefNamedPrivateField,
+);
 
 void _start$TestOptNullDefNamedPrivateField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullDefNamedPrivateField
-  sq.run($TestOptNullDefNamedPrivateFieldInitializer, command);
+  sq.runWorkerService($TestOptNullDefNamedPrivateFieldInitializer, command);
 }
 
 sq.EntryPoint $getTestOptNullDefNamedPrivateFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullDefNamedPrivateField;
+  if (channelType.isInProc) {
+    return $TestOptNullDefNamedPrivateFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestPrefixedImportTypeVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestPrefixedImportType,
+);
 
 void _start$TestPrefixedImportType(sq.WorkerRequest command) {
   /// VM entry point for TestPrefixedImportType
-  sq.run($TestPrefixedImportTypeInitializer, command);
+  sq.runWorkerService($TestPrefixedImportTypeInitializer, command);
 }
 
 sq.EntryPoint $getTestPrefixedImportTypeActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestPrefixedImportType;
+  if (channelType.isInProc) {
+    return $TestPrefixedImportTypeVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestOptNullDefNamedPrivateNonFinalFieldVmEntryPoint =
+    sq.InProcEntryPoint(_start$TestOptNullDefNamedPrivateNonFinalField);
 
 void _start$TestOptNullDefNamedPrivateNonFinalField(sq.WorkerRequest command) {
   /// VM entry point for TestOptNullDefNamedPrivateNonFinalField
-  sq.run($TestOptNullDefNamedPrivateNonFinalFieldInitializer, command);
+  sq.runWorkerService(
+    $TestOptNullDefNamedPrivateNonFinalFieldInitializer,
+    command,
+  );
 }
 
 sq.EntryPoint $getTestOptNullDefNamedPrivateNonFinalFieldActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestOptNullDefNamedPrivateNonFinalField;
+  if (channelType.isInProc) {
+    return $TestOptNullDefNamedPrivateNonFinalFieldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestInstallableVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestInstallable,
+);
 
 void _start$TestInstallable(sq.WorkerRequest command) {
   /// VM entry point for TestInstallable
-  sq.run($TestInstallableInitializer, command);
+  sq.runWorkerService($TestInstallableInitializer, command);
 }
 
-sq.EntryPoint $getTestInstallableActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestInstallable;
+sq.EntryPoint $getTestInstallableActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestInstallableVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestRecordTypesVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestRecordTypes,
+);
 
 void _start$TestRecordTypes(sq.WorkerRequest command) {
   /// VM entry point for TestRecordTypes
-  sq.run($TestRecordTypesInitializer, command);
+  sq.runWorkerService($TestRecordTypesInitializer, command);
 }
 
-sq.EntryPoint $getTestRecordTypesActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestRecordTypes;
+sq.EntryPoint $getTestRecordTypesActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestRecordTypesVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestRequiredSuperParamVmEntryPoint = sq.InProcEntryPoint(
+  _start$TestRequiredSuperParam,
+);
 
 void _start$TestRequiredSuperParam(sq.WorkerRequest command) {
   /// VM entry point for TestRequiredSuperParam
-  sq.run($TestRequiredSuperParamInitializer, command);
+  sq.runWorkerService($TestRequiredSuperParamInitializer, command);
 }
 
 sq.EntryPoint $getTestRequiredSuperParamActivator(
-  sq.SquadronPlatformType platform,
+  sq.WorkerChannelType channelType,
 ) {
-  if (platform.isVm) {
-    return _start$TestRequiredSuperParam;
+  if (channelType.isInProc) {
+    return $TestRequiredSuperParamVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
+
+const $TestBigIntVmEntryPoint = sq.InProcEntryPoint(_start$TestBigInt);
 
 void _start$TestBigInt(sq.WorkerRequest command) {
   /// VM entry point for TestBigInt
-  sq.run($TestBigIntInitializer, command);
+  sq.runWorkerService($TestBigIntInitializer, command);
 }
 
-sq.EntryPoint $getTestBigIntActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestBigInt;
+sq.EntryPoint $getTestBigIntActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestBigIntVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }
 
+const $TestCustomDataVmEntryPoint = sq.InProcEntryPoint(_start$TestCustomData);
+
 void _start$TestCustomData(sq.WorkerRequest command) {
   /// VM entry point for TestCustomData
-  sq.run($TestCustomDataInitializer, command);
+  sq.runWorkerService($TestCustomDataInitializer, command);
 }
 
-sq.EntryPoint $getTestCustomDataActivator(sq.SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$TestCustomData;
+sq.EntryPoint $getTestCustomDataActivator(sq.WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $TestCustomDataVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

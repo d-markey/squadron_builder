@@ -1,3 +1,17 @@
+## 10.0.0
+
+- Upgrade `squadron` to version `^8.0.0`.
+- Replace deprecated `EntryPoint` type aliases (`typedef EntryPoint = void Function(WorkerRequest)` / `Uri`) with Squadron v8's polymorphic `EntryPoint` class hierarchy: `InProcEntryPoint`, `IpcEntryPoint`, `WebEntryPoint`.
+- Generate top-level `const` entry point declarations per platform:
+  - `$<Service>VmEntryPoint` (`InProcEntryPoint`) for isolates
+  - `$<Service>IpcEntryPoint` (`IpcEntryPoint`) for out-of-process via stdin/stdout (see below)
+  - `$<Service>JsEntryPoint` (`WebEntryPoint`) for JavaScript Web Worker
+  - `$<Service>WasmEntryPoint` (`WebEntryPoint`) for WebAssembly Web Worker
+- Replace `SquadronPlatformType` argument in `$get<Service>Activator` with the new `WorkerChannelType` (`inProc`, `ipc`, `js`, `wasm`). The activator now returns a typed `EntryPoint` and leverages `Squadron.channelType` as the default.
+- Add IPC worker support: when `@SquadronService(process: '<path>')` specifies a non-empty `process`, the VM activator file gains a `main()` entry point that calls `runWorkerProcess($<Service>Initializer)` and exports `$<Service>IpcEntryPoint = IpcEntryPoint('<path>')`.
+- Add `.ipc({String? process, ...})` named constructor to generated workers and worker pools. When `process` is omitted it delegates to `$<Service>Activator(WorkerChannelType.ipc)`; when provided it uses `IpcEntryPoint(process)` directly, allowing runtime override of the IPC executable path.
+- Add `.inProc({...})` named constructor as the preferred replacement for `.vm({...})`. The `.vm()` constructor is now `@Deprecated('Use <Worker>.inProc() instead')`.
+
 ## 9.3.2
 
 - Ignore `use_super_parameters` for worker / worker pool constructors. Fixes https://github.com/d-markey/squadron_builder/issues/43.

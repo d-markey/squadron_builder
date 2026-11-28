@@ -2,22 +2,26 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
 
 import '../shared_service.dart';
 
+const $SharedServiceVmEntryPoint = InProcEntryPoint(_start$SharedService);
+
 void _start$SharedService(WorkerRequest command) {
   /// VM entry point for SharedService
-  run($SharedServiceInitializer, command);
+  runWorkerService($SharedServiceInitializer, command);
 }
 
-EntryPoint $getSharedServiceActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$SharedService;
+EntryPoint $getSharedServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $SharedServiceVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

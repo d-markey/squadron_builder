@@ -2,7 +2,7 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
@@ -11,15 +11,19 @@ import 'dart:core' as dc;
 
 import '../fib_service.dart';
 
+const $FibServiceVmEntryPoint = InProcEntryPoint(_start$FibService);
+
 void _start$FibService(WorkerRequest command) {
   /// VM entry point for FibService
-  run($FibServiceInitializer, command);
+  runWorkerService($FibServiceInitializer, command);
 }
 
-EntryPoint $getFibServiceActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$FibService;
+EntryPoint $getFibServiceActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $FibServiceVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw dc.UnsupportedError('IPC not supported.');
   } else {
-    throw dc.UnsupportedError('${platform.label} not supported.');
+    throw dc.UnsupportedError('${channelType.label} not supported.');
   }
 }

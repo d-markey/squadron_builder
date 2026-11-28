@@ -2,22 +2,26 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
 
 import '../clock.dart';
 
+const $ClockVmEntryPoint = InProcEntryPoint(_start$Clock);
+
 void _start$Clock(WorkerRequest command) {
   /// VM entry point for Clock
-  run($ClockInitializer, command);
+  runWorkerService($ClockInitializer, command);
 }
 
-EntryPoint $getClockActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$Clock;
+EntryPoint $getClockActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $ClockVmEntryPoint;
+  } else if (channelType.isIpc) {
+    throw UnsupportedError('IPC not supported.');
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

@@ -119,7 +119,7 @@ base class DateTimeServiceWorker extends Worker
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
-         $DateTimeServiceActivator(Squadron.platformType),
+         $DateTimeServiceActivator(Squadron.channelType),
          threadHook: threadHook,
          exceptionManager: exceptionManager,
        );
@@ -129,7 +129,7 @@ base class DateTimeServiceWorker extends Worker
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
-         $DateTimeServiceActivator(SquadronPlatformType.vm),
+         $DateTimeServiceActivator(WorkerChannelType.inproc),
          threadHook: threadHook,
          exceptionManager: exceptionManager,
        );
@@ -139,7 +139,7 @@ base class DateTimeServiceWorker extends Worker
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
-         $DateTimeServiceActivator(SquadronPlatformType.js),
+         $DateTimeServiceActivator(WorkerChannelType.js),
          threadHook: threadHook,
          exceptionManager: exceptionManager,
        );
@@ -149,7 +149,7 @@ base class DateTimeServiceWorker extends Worker
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
-         $DateTimeServiceActivator(SquadronPlatformType.wasm),
+         $DateTimeServiceActivator(WorkerChannelType.wasm),
          threadHook: threadHook,
          exceptionManager: exceptionManager,
        );

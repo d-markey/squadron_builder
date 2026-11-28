@@ -2,22 +2,37 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 9.3.2 (Squadron 7.4.3)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
 
 import '../hello_world.dart';
 
-void _start$HelloWorld(WorkerRequest command) {
-  /// VM entry point for HelloWorld
-  run($HelloWorldInitializer, command);
+import 'package:squadron/squadron_process_runner.dart';
+
+const $HelloWorldIpcEntryPoint = IpcEntryPoint(
+  '~/generated/hello_world.vm.g.dart',
+);
+
+void main() {
+  /// IPC entry point for HelloWorld
+  runWorkerProcess($HelloWorldInitializer);
 }
 
-EntryPoint $getHelloWorldActivator(SquadronPlatformType platform) {
-  if (platform.isVm) {
-    return _start$HelloWorld;
+const $HelloWorldVmEntryPoint = InProcEntryPoint(_start$HelloWorld);
+
+void _start$HelloWorld(WorkerRequest command) {
+  /// VM entry point for HelloWorld
+  runWorkerService($HelloWorldInitializer, command);
+}
+
+EntryPoint $getHelloWorldActivator(WorkerChannelType channelType) {
+  if (channelType.isInProc) {
+    return $HelloWorldVmEntryPoint;
+  } else if (channelType.isIpc) {
+    return $HelloWorldIpcEntryPoint;
   } else {
-    throw UnsupportedError('${platform.label} not supported.');
+    throw UnsupportedError('${channelType.label} not supported.');
   }
 }

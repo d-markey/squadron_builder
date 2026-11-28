@@ -15,7 +15,7 @@ import 'service_response.dart' as srv;
 
 part 'generated/echo_service.worker.g.dart';
 
-@sq.SquadronService(targetPlatform: sq.TargetPlatform.vm)
+@sq.SquadronService(targetChannels: sq.TargetChannels.inProc)
 class EchoService {
   EchoService([bool trace = false, cfg.ServiceConfig<int>? workloadDelay])
     : _delay = Duration(microseconds: workloadDelay?.value ?? 50),
