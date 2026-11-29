@@ -129,11 +129,11 @@ WorkerService $PersonServiceInitializer(WorkerRequest $req) =>
     _$PersonService$WorkerService();
 
 /// Worker for PersonService
-base class PersonServiceWorker extends Worker
+base class _$PersonServiceWorker extends Worker
     with _$PersonService$Invoker, _$PersonService$Facade
     implements PersonService {
   // ignore: use_super_parameters
-  PersonServiceWorker({
+  _$PersonServiceWorker({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
@@ -142,9 +142,9 @@ base class PersonServiceWorker extends Worker
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use PersonServiceWorker.inProc() instead')
+  @Deprecated('Use _\$PersonServiceWorker.inProc() instead')
   // ignore: use_super_parameters
-  PersonServiceWorker.vm({
+  _$PersonServiceWorker.vm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
@@ -154,7 +154,7 @@ base class PersonServiceWorker extends Worker
        );
 
   // ignore: use_super_parameters
-  PersonServiceWorker.inProc({
+  _$PersonServiceWorker.inProc({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
@@ -164,7 +164,7 @@ base class PersonServiceWorker extends Worker
        );
 
   // ignore: use_super_parameters
-  PersonServiceWorker.js({
+  _$PersonServiceWorker.js({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
@@ -174,7 +174,7 @@ base class PersonServiceWorker extends Worker
        );
 
   // ignore: use_super_parameters
-  PersonServiceWorker.wasm({
+  _$PersonServiceWorker.wasm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
   }) : super(
@@ -185,14 +185,176 @@ base class PersonServiceWorker extends Worker
 
   @override
   List? getStartArgs() => null;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for PersonService
+base class PersonServiceWorker
+    with Releasable
+    implements _$PersonServiceWorker {
+  PersonServiceWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  PersonServiceWorker({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+  }) : this._(
+         _$PersonServiceWorker(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+         ),
+       );
+
+  @Deprecated('Use PersonServiceWorker.inProc() instead')
+  PersonServiceWorker.vm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+  }) : this._(
+         _$PersonServiceWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+         ),
+       );
+
+  PersonServiceWorker.inProc({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+  }) : this._(
+         _$PersonServiceWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+         ),
+       );
+
+  PersonServiceWorker.js({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+  }) : this._(
+         _$PersonServiceWorker.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+         ),
+       );
+
+  PersonServiceWorker.wasm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+  }) : this._(
+         _$PersonServiceWorker.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+         ),
+       );
+
+  final _$PersonServiceWorker _$worker;
+
+  static final Finalizer<_$PersonServiceWorker> _finalizer =
+      Finalizer<_$PersonServiceWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<Customer?> asCustomer(Person p) => _$worker.asCustomer(p);
+
+  @override
+  Future<Employee?> asEmployee(Person p) => _$worker.asEmployee(p);
+
+  @override
+  Future<Prospect?> asProspect(Person p) => _$worker.asProspect(p);
+
+  @override
+  ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final OperationsMap operations = WorkerService.noOperations;
 }
 
 /// Worker pool for PersonService
-base class PersonServiceWorkerPool extends WorkerPool<PersonServiceWorker>
+base class _$PersonServiceWorkerPool extends WorkerPool<PersonServiceWorker>
     with _$PersonService$Facade
     implements PersonService {
   // ignore: use_super_parameters
-  PersonServiceWorkerPool({
+  _$PersonServiceWorkerPool({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -205,9 +367,9 @@ base class PersonServiceWorkerPool extends WorkerPool<PersonServiceWorker>
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use PersonServiceWorkerPool.inProc() instead')
+  @Deprecated('Use _\$PersonServiceWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  PersonServiceWorkerPool.vm({
+  _$PersonServiceWorkerPool.vm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -221,7 +383,7 @@ base class PersonServiceWorkerPool extends WorkerPool<PersonServiceWorker>
        );
 
   // ignore: use_super_parameters
-  PersonServiceWorkerPool.inProc({
+  _$PersonServiceWorkerPool.inProc({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -235,7 +397,7 @@ base class PersonServiceWorkerPool extends WorkerPool<PersonServiceWorker>
        );
 
   // ignore: use_super_parameters
-  PersonServiceWorkerPool.js({
+  _$PersonServiceWorkerPool.js({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -249,7 +411,7 @@ base class PersonServiceWorkerPool extends WorkerPool<PersonServiceWorker>
        );
 
   // ignore: use_super_parameters
-  PersonServiceWorkerPool.wasm({
+  _$PersonServiceWorkerPool.wasm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -270,6 +432,195 @@ base class PersonServiceWorkerPool extends WorkerPool<PersonServiceWorker>
 
   @override
   Future<Prospect?> asProspect(Person p) => execute((w) => w.asProspect(p));
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for PersonService
+base class PersonServiceWorkerPool
+    with Releasable
+    implements _$PersonServiceWorkerPool {
+  PersonServiceWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  PersonServiceWorkerPool({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$PersonServiceWorkerPool(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use PersonServiceWorkerPool.inProc() instead')
+  PersonServiceWorkerPool.vm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$PersonServiceWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  PersonServiceWorkerPool.inProc({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$PersonServiceWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  PersonServiceWorkerPool.js({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$PersonServiceWorkerPool.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  PersonServiceWorkerPool.wasm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$PersonServiceWorkerPool.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$PersonServiceWorkerPool _$pool;
+
+  static final Finalizer<_$PersonServiceWorkerPool> _finalizer =
+      Finalizer<_$PersonServiceWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<Customer?> asCustomer(Person p) => _$pool.asCustomer(p);
+
+  @override
+  Future<Employee?> asEmployee(Person p) => _$pool.asEmployee(p);
+
+  @override
+  Future<Prospect?> asProspect(Person p) => _$pool.asProspect(p);
+
+  @override
+  ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([String? message]) => _$pool.cancelAll(message);
+
+  @override
+  void cancel(Task task, [String? message]) => _$pool.cancel(task, message);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(PersonServiceWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(void Function(WorkerStat, bool) listener) =>
+      _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(PersonServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(PersonServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(PersonServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(PersonServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final OperationsMap operations = WorkerService.noOperations;
 }
 
 final class _$Deser extends MarshalingContext {

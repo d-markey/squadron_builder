@@ -103,7 +103,7 @@ extension on WorkerAssets {
           // ignore: use_super_parameters
           $worker($workerParams) : $setStartArgs super(\$$args);
 
-          ${_service.inProc ? '@$TDeprecated(\'Use $worker.inProc() instead\')\n// ignore: use_super_parameters\n$worker.vm($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use ${worker.replaceAll('\$', '\\\$')}.inProc() instead\')\n// ignore: use_super_parameters\n$worker.vm($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
 
           ${_service.inProc ? '// ignore: use_super_parameters\n$worker.inProc($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
 
@@ -137,7 +137,7 @@ extension on WorkerAssets {
 
           $_worker(${workerParams.toStringNoFields()}) : this._($worker(${workerParams.asArguments()}));
 
-          ${_service.inProc ? '@$TDeprecated(\'Use $_worker.inProc() instead\')$_worker.vm(${workerParams.toStringNoFields()}) : this._($worker.inProc(${workerParams.asArguments()}));' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use ${_worker.replaceAll('\$', '\\\$')}.inProc() instead\')$_worker.vm(${workerParams.toStringNoFields()}) : this._($worker.inProc(${workerParams.asArguments()}));' : ''}
 
           ${_service.inProc ? '$_worker.inProc(${workerParams.toStringNoFields()}) : this._($worker.inProc(${workerParams.asArguments()}));' : ''}
 

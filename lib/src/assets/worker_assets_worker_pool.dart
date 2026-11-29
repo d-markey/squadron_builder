@@ -47,7 +47,7 @@ extension on WorkerAssets {
           // ignore: use_super_parameters
           $workerPool($poolParams) : super(($exceptionManager) => $_worker($workerArgs), $additionalArgs);
 
-          ${_service.inProc ? '@$TDeprecated(\'Use $workerPool.inProc() instead\')\n// ignore: use_super_parameters\n$workerPool.vm($poolParams) : super(($exceptionManager) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use ${workerPool.replaceAll('\$', '\\\$')}.inProc() instead\')\n// ignore: use_super_parameters\n$workerPool.vm($poolParams) : super(($exceptionManager) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
 
           ${_service.inProc ? '// ignore: use_super_parameters\n$workerPool.inProc($poolParams) : super(($exceptionManager) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
 
@@ -76,7 +76,7 @@ extension on WorkerAssets {
 
           $publicWorkerPool(${poolParams.toStringNoFields()}) : this._($workerPool($poolArgs));
 
-          ${_service.inProc ? '@$TDeprecated(\'Use $publicWorkerPool.inProc() instead\')\n$publicWorkerPool.vm(${poolParams.toStringNoFields()}) : this._($workerPool.inProc($poolArgs));' : ''}
+          ${_service.inProc ? '@$TDeprecated(\'Use ${publicWorkerPool.replaceAll('\$', '\\\$')}.inProc() instead\')\n$publicWorkerPool.vm(${poolParams.toStringNoFields()}) : this._($workerPool.inProc($poolArgs));' : ''}
 
           ${_service.inProc ? '$publicWorkerPool.inProc(${poolParams.toStringNoFields()}) : this._($workerPool.inProc($poolArgs));' : ''}
 
