@@ -84,11 +84,11 @@ WorkerService $SomeServiceInitializer(WorkerRequest $req) {
 }
 
 /// Worker for SomeService
-base class SomeServiceWorker extends Worker
+base class _$SomeServiceWorker extends Worker
     with _$SomeService$Invoker, _$SomeService$Facade
     implements SomeService {
   // ignore: use_super_parameters
-  SomeServiceWorker({
+  _$SomeServiceWorker({
     this.threadIdService,
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
@@ -101,23 +101,8 @@ base class SomeServiceWorker extends Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use SomeServiceWorker.inProc() instead')
   // ignore: use_super_parameters
-  SomeServiceWorker.vm({
-    this.threadIdService,
-    PlatformThreadHook? threadHook,
-    ExceptionManager? exceptionManager,
-    ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [threadIdService],
-       super(
-         $SomeServiceActivator(WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  SomeServiceWorker.inProc({
+  _$SomeServiceWorker.inProc({
     this.threadIdService,
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
@@ -155,14 +140,175 @@ base class SomeServiceWorker extends Worker
 
   @override
   final id.ThreadIdentityService? threadIdService;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for SomeService
+base class SomeServiceWorker with Releasable implements _$SomeServiceWorker {
+  SomeServiceWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  SomeServiceWorker({
+    id.ThreadIdentityService? threadIdService,
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$SomeServiceWorker(
+           threadIdService: threadIdService,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use SomeServiceWorker.inProc() instead')
+  SomeServiceWorker.vm({
+    id.ThreadIdentityService? threadIdService,
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$SomeServiceWorker.inProc(
+           threadIdService: threadIdService,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  SomeServiceWorker.inProc({
+    id.ThreadIdentityService? threadIdService,
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$SomeServiceWorker.inProc(
+           threadIdService: threadIdService,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  id.ThreadIdentityService? get threadIdService => _$worker.threadIdService;
+
+  final _$SomeServiceWorker _$worker;
+
+  static final Finalizer<_$SomeServiceWorker> _finalizer =
+      Finalizer<_$SomeServiceWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<Channel?> get _$remote => const [];
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<String> getThreadId() => _$worker.getThreadId();
+
+  @override
+  Future<String> getThreadIdFromLocal() => _$worker.getThreadIdFromLocal();
+
+  @override
+  ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final OperationsMap operations = WorkerService.noOperations;
 }
 
 /// Worker pool for SomeService
-base class SomeServiceWorkerPool extends WorkerPool<SomeServiceWorker>
+base class _$SomeServiceWorkerPool extends WorkerPool<SomeServiceWorker>
     with _$SomeService$Facade
     implements SomeService {
   // ignore: use_super_parameters
-  SomeServiceWorkerPool({
+  _$SomeServiceWorkerPool({
     this.threadIdService,
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
@@ -180,28 +326,8 @@ base class SomeServiceWorkerPool extends WorkerPool<SomeServiceWorker>
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use SomeServiceWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  SomeServiceWorkerPool.vm({
-    this.threadIdService,
-    PlatformThreadHook? threadHook,
-    ExceptionManager? exceptionManager,
-    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           ExceptionManager exceptionManager,
-           ConcurrencySettings concurrencySettings,
-         ) => SomeServiceWorker.inProc(
-           threadIdService: threadIdService,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  SomeServiceWorkerPool.inProc({
+  _$SomeServiceWorkerPool.inProc({
     this.threadIdService,
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
@@ -228,6 +354,177 @@ base class SomeServiceWorkerPool extends WorkerPool<SomeServiceWorker>
   @override
   Future<String> getThreadIdFromLocal() =>
       execute((w) => w.getThreadIdFromLocal());
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for SomeService
+base class SomeServiceWorkerPool
+    with Releasable
+    implements _$SomeServiceWorkerPool {
+  SomeServiceWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  SomeServiceWorkerPool({
+    id.ThreadIdentityService? threadIdService,
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$SomeServiceWorkerPool(
+           threadIdService: threadIdService,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use SomeServiceWorkerPool.inProc() instead')
+  SomeServiceWorkerPool.vm({
+    id.ThreadIdentityService? threadIdService,
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$SomeServiceWorkerPool.inProc(
+           threadIdService: threadIdService,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  SomeServiceWorkerPool.inProc({
+    id.ThreadIdentityService? threadIdService,
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$SomeServiceWorkerPool.inProc(
+           threadIdService: threadIdService,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  id.ThreadIdentityService? get threadIdService => _$pool.threadIdService;
+
+  final _$SomeServiceWorkerPool _$pool;
+
+  static final Finalizer<_$SomeServiceWorkerPool> _finalizer =
+      Finalizer<_$SomeServiceWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<String> getThreadId() => _$pool.getThreadId();
+
+  @override
+  Future<String> getThreadIdFromLocal() => _$pool.getThreadIdFromLocal();
+
+  @override
+  ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(Task task, [TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(SomeServiceWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(void Function(WorkerStat, bool) listener) =>
+      _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(SomeServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(SomeServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(SomeServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(SomeServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final OperationsMap operations = WorkerService.noOperations;
 }
 
 final class _$Deser extends MarshalingContext {

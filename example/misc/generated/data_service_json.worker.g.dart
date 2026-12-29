@@ -153,11 +153,11 @@ WorkerService $DataServiceInitializer(WorkerRequest $req) =>
     _$DataService$WorkerService();
 
 /// Worker for DataService
-base class DataServiceWorker extends Worker
+base class _$DataServiceWorker extends Worker
     with _$DataService$Invoker, _$DataService$Facade
     implements DataService {
   // ignore: use_super_parameters
-  DataServiceWorker({
+  _$DataServiceWorker({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -168,9 +168,8 @@ base class DataServiceWorker extends Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use DataServiceWorker.inProc() instead')
   // ignore: use_super_parameters
-  DataServiceWorker.vm({
+  _$DataServiceWorker.inProc({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -182,19 +181,7 @@ base class DataServiceWorker extends Worker
        );
 
   // ignore: use_super_parameters
-  DataServiceWorker.inProc({
-    PlatformThreadHook? threadHook,
-    ExceptionManager? exceptionManager,
-    ConcurrencySettings? concurrencySettings,
-  }) : super(
-         $DataServiceActivator(WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  DataServiceWorker.js({
+  _$DataServiceWorker.js({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -206,7 +193,7 @@ base class DataServiceWorker extends Worker
        );
 
   // ignore: use_super_parameters
-  DataServiceWorker.wasm({
+  _$DataServiceWorker.wasm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings? concurrencySettings,
@@ -219,14 +206,191 @@ base class DataServiceWorker extends Worker
 
   @override
   List? getStartArgs() => null;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for DataService
+base class DataServiceWorker with Releasable implements _$DataServiceWorker {
+  DataServiceWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  DataServiceWorker({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$DataServiceWorker(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use DataServiceWorker.inProc() instead')
+  DataServiceWorker.vm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$DataServiceWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  DataServiceWorker.inProc({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$DataServiceWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  DataServiceWorker.js({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$DataServiceWorker.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  DataServiceWorker.wasm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$DataServiceWorker.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$DataServiceWorker _$worker;
+
+  static final Finalizer<_$DataServiceWorker> _finalizer =
+      Finalizer<_$DataServiceWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<Data> doSomething(Data input) => _$worker.doSomething(input);
+
+  @override
+  Future<Data2> doSomethingElse(Data2 input) => _$worker.doSomethingElse(input);
+
+  @override
+  Future<Self> process(Self input) => _$worker.process(input);
+
+  @override
+  Future<OtherSelf> processOther(OtherSelf input) =>
+      _$worker.processOther(input);
+
+  @override
+  ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final OperationsMap operations = WorkerService.noOperations;
 }
 
 /// Worker pool for DataService
-base class DataServiceWorkerPool extends WorkerPool<DataServiceWorker>
+base class _$DataServiceWorkerPool extends WorkerPool<DataServiceWorker>
     with _$DataService$Facade
     implements DataService {
   // ignore: use_super_parameters
-  DataServiceWorkerPool({
+  _$DataServiceWorkerPool({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
@@ -242,9 +406,8 @@ base class DataServiceWorkerPool extends WorkerPool<DataServiceWorker>
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use DataServiceWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  DataServiceWorkerPool.vm({
+  _$DataServiceWorkerPool.inProc({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
@@ -261,24 +424,7 @@ base class DataServiceWorkerPool extends WorkerPool<DataServiceWorker>
        );
 
   // ignore: use_super_parameters
-  DataServiceWorkerPool.inProc({
-    PlatformThreadHook? threadHook,
-    ExceptionManager? exceptionManager,
-    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           ExceptionManager exceptionManager,
-           ConcurrencySettings concurrencySettings,
-         ) => DataServiceWorker.inProc(
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  DataServiceWorkerPool.js({
+  _$DataServiceWorkerPool.js({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
@@ -295,7 +441,7 @@ base class DataServiceWorkerPool extends WorkerPool<DataServiceWorker>
        );
 
   // ignore: use_super_parameters
-  DataServiceWorkerPool.wasm({
+  _$DataServiceWorkerPool.wasm({
     PlatformThreadHook? threadHook,
     ExceptionManager? exceptionManager,
     ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
@@ -324,6 +470,198 @@ base class DataServiceWorkerPool extends WorkerPool<DataServiceWorker>
   @override
   Future<OtherSelf> processOther(OtherSelf input) =>
       execute((w) => w.processOther(input));
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for DataService
+base class DataServiceWorkerPool
+    with Releasable
+    implements _$DataServiceWorkerPool {
+  DataServiceWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  DataServiceWorkerPool({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$DataServiceWorkerPool(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use DataServiceWorkerPool.inProc() instead')
+  DataServiceWorkerPool.vm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$DataServiceWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  DataServiceWorkerPool.inProc({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$DataServiceWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  DataServiceWorkerPool.js({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$DataServiceWorkerPool.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  DataServiceWorkerPool.wasm({
+    PlatformThreadHook? threadHook,
+    ExceptionManager? exceptionManager,
+    ConcurrencySettings concurrencySettings = ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$DataServiceWorkerPool.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$DataServiceWorkerPool _$pool;
+
+  static final Finalizer<_$DataServiceWorkerPool> _finalizer =
+      Finalizer<_$DataServiceWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<Data> doSomething(Data input) => _$pool.doSomething(input);
+
+  @override
+  Future<Data2> doSomethingElse(Data2 input) => _$pool.doSomethingElse(input);
+
+  @override
+  Future<Self> process(Self input) => _$pool.process(input);
+
+  @override
+  Future<OtherSelf> processOther(OtherSelf input) => _$pool.processOther(input);
+
+  @override
+  ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(Task task, [TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(DataServiceWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(void Function(WorkerStat, bool) listener) =>
+      _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(DataServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(DataServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(DataServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(DataServiceWorker worker) task, {
+    PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final OperationsMap operations = WorkerService.noOperations;
 }
 
 final class _$Deser extends MarshalingContext {

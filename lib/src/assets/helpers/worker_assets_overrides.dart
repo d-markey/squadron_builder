@@ -53,7 +53,7 @@ extension SquadronOverrides on WorkerAssets {
       'void terminate([$TTaskTerminatedException? ex])': ['terminate(ex)'],
       '$TObject registerWorkerPoolListener(void Function($TWorkerStat, $TBool) listener)':
           ['registerWorkerPoolListener(listener)'],
-      'void unregisterWorkerPoolListener({void Function($TWorkerStat, $TBool)? listener, $TObject? token})':
+      '$TBool unregisterWorkerPoolListener({void Function($TWorkerStat, $TBool)? listener, $TObject? token})':
           ['unregisterWorkerPoolListener(listener: listener, token: token)'],
       // pool tasks
       '$TFuture<T> execute<T>($TFuture<T> Function(@TWorker@ worker) task, {$TPerfCounter? counter})':

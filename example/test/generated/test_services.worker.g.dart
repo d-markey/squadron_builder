@@ -53,11 +53,11 @@ sq.WorkerService $TestParameterLessInitializer(sq.WorkerRequest $req) =>
     _$TestParameterLess$WorkerService();
 
 /// Worker for TestParameterLess
-base class TestParameterLessWorker extends sq.Worker
+base class _$TestParameterLessWorker extends sq.Worker
     with _$TestParameterLess$Invoker, _$TestParameterLess$Facade
     implements TestParameterLess {
   // ignore: use_super_parameters
-  TestParameterLessWorker({
+  _$TestParameterLessWorker({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -68,9 +68,8 @@ base class TestParameterLessWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestParameterLessWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestParameterLessWorker.vm({
+  _$TestParameterLessWorker.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -82,19 +81,7 @@ base class TestParameterLessWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestParameterLessWorker.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : super(
-         $TestParameterLessActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestParameterLessWorker.js({
+  _$TestParameterLessWorker.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -106,7 +93,7 @@ base class TestParameterLessWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestParameterLessWorker.wasm({
+  _$TestParameterLessWorker.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -119,15 +106,181 @@ base class TestParameterLessWorker extends sq.Worker
 
   @override
   List? getStartArgs() => null;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestParameterLess
+base class TestParameterLessWorker
+    with Releasable
+    implements _$TestParameterLessWorker {
+  TestParameterLessWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestParameterLessWorker({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestParameterLessWorker(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestParameterLessWorker.inProc() instead')
+  TestParameterLessWorker.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestParameterLessWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestParameterLessWorker.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestParameterLessWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestParameterLessWorker.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestParameterLessWorker.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestParameterLessWorker.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestParameterLessWorker.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestParameterLessWorker _$worker;
+
+  static final Finalizer<_$TestParameterLessWorker> _finalizer =
+      Finalizer<_$TestParameterLessWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestParameterLess
-base class TestParameterLessWorkerPool
+base class _$TestParameterLessWorkerPool
     extends sq.WorkerPool<TestParameterLessWorker>
     with _$TestParameterLess$Facade
     implements TestParameterLess {
   // ignore: use_super_parameters
-  TestParameterLessWorkerPool({
+  _$TestParameterLessWorkerPool({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -144,9 +297,8 @@ base class TestParameterLessWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestParameterLessWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestParameterLessWorkerPool.vm({
+  _$TestParameterLessWorkerPool.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -164,25 +316,7 @@ base class TestParameterLessWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestParameterLessWorkerPool.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestParameterLessWorker.inProc(
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestParameterLessWorkerPool.js({
+  _$TestParameterLessWorkerPool.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -200,7 +334,7 @@ base class TestParameterLessWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestParameterLessWorkerPool.wasm({
+  _$TestParameterLessWorkerPool.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -216,6 +350,192 @@ base class TestParameterLessWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestParameterLess
+base class TestParameterLessWorkerPool
+    with Releasable
+    implements _$TestParameterLessWorkerPool {
+  TestParameterLessWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestParameterLessWorkerPool({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestParameterLessWorkerPool(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestParameterLessWorkerPool.inProc() instead')
+  TestParameterLessWorkerPool.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestParameterLessWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestParameterLessWorkerPool.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestParameterLessWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestParameterLessWorkerPool.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestParameterLessWorkerPool.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestParameterLessWorkerPool.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestParameterLessWorkerPool.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestParameterLessWorkerPool _$pool;
+
+  static final Finalizer<_$TestParameterLessWorkerPool> _finalizer =
+      Finalizer<_$TestParameterLessWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestParameterLessWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestParameterLessWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestParameterLessWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestParameterLessWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestParameterLessWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -265,11 +585,11 @@ sq.WorkerService $TestReqPositionalInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestReqPositional
-base class TestReqPositionalWorker extends sq.Worker
+base class _$TestReqPositionalWorker extends sq.Worker
     with _$TestReqPositional$Invoker, _$TestReqPositional$Facade
     implements TestReqPositional {
   // ignore: use_super_parameters
-  TestReqPositionalWorker(
+  _$TestReqPositionalWorker(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -282,9 +602,8 @@ base class TestReqPositionalWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestReqPositionalWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestReqPositionalWorker.vm(
+  _$TestReqPositionalWorker.inProc(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -298,21 +617,7 @@ base class TestReqPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalWorker.inProc(
-    int arg1, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestReqPositionalActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestReqPositionalWorker.js(
+  _$TestReqPositionalWorker.js(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -326,7 +631,7 @@ base class TestReqPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalWorker.wasm(
+  _$TestReqPositionalWorker.wasm(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -343,15 +648,194 @@ base class TestReqPositionalWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestReqPositional
+base class TestReqPositionalWorker
+    with Releasable
+    implements _$TestReqPositionalWorker {
+  TestReqPositionalWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestReqPositionalWorker(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalWorker(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestReqPositionalWorker.inProc() instead')
+  TestReqPositionalWorker.vm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalWorker.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalWorker.inProc(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalWorker.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalWorker.js(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalWorker.js(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalWorker.wasm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalWorker.wasm(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestReqPositionalWorker _$worker;
+
+  static final Finalizer<_$TestReqPositionalWorker> _finalizer =
+      Finalizer<_$TestReqPositionalWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestReqPositional
-base class TestReqPositionalWorkerPool
+base class _$TestReqPositionalWorkerPool
     extends sq.WorkerPool<TestReqPositionalWorker>
     with _$TestReqPositional$Facade
     implements TestReqPositional {
   // ignore: use_super_parameters
-  TestReqPositionalWorkerPool(
+  _$TestReqPositionalWorkerPool(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -370,9 +854,8 @@ base class TestReqPositionalWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestReqPositionalWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestReqPositionalWorkerPool.vm(
+  _$TestReqPositionalWorkerPool.inProc(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -392,27 +875,7 @@ base class TestReqPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalWorkerPool.inProc(
-    int arg1, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestReqPositionalWorker.inProc(
-           arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestReqPositionalWorkerPool.js(
+  _$TestReqPositionalWorkerPool.js(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -432,7 +895,7 @@ base class TestReqPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalWorkerPool.wasm(
+  _$TestReqPositionalWorkerPool.wasm(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -450,6 +913,202 @@ base class TestReqPositionalWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestReqPositional
+base class TestReqPositionalWorkerPool
+    with Releasable
+    implements _$TestReqPositionalWorkerPool {
+  TestReqPositionalWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestReqPositionalWorkerPool(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalWorkerPool(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestReqPositionalWorkerPool.inProc() instead')
+  TestReqPositionalWorkerPool.vm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalWorkerPool.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalWorkerPool.inProc(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalWorkerPool.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalWorkerPool.js(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalWorkerPool.js(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalWorkerPool.wasm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalWorkerPool.wasm(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestReqPositionalWorkerPool _$pool;
+
+  static final Finalizer<_$TestReqPositionalWorkerPool> _finalizer =
+      Finalizer<_$TestReqPositionalWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestReqPositionalWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestReqPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestReqPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestReqPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestReqPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -500,11 +1159,11 @@ sq.WorkerService $TestOptNullPositionalInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptNullPositional
-base class TestOptNullPositionalWorker extends sq.Worker
+base class _$TestOptNullPositionalWorker extends sq.Worker
     with _$TestOptNullPositional$Invoker, _$TestOptNullPositional$Facade
     implements TestOptNullPositional {
   // ignore: use_super_parameters
-  TestOptNullPositionalWorker([
+  _$TestOptNullPositionalWorker([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -517,9 +1176,8 @@ base class TestOptNullPositionalWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullPositionalWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullPositionalWorker.vm([
+  _$TestOptNullPositionalWorker.inProc([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -533,21 +1191,7 @@ base class TestOptNullPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalWorker.inProc([
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptNullPositionalActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullPositionalWorker.js([
+  _$TestOptNullPositionalWorker.js([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -561,7 +1205,7 @@ base class TestOptNullPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalWorker.wasm([
+  _$TestOptNullPositionalWorker.wasm([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -578,15 +1222,194 @@ base class TestOptNullPositionalWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullPositional
+base class TestOptNullPositionalWorker
+    with Releasable
+    implements _$TestOptNullPositionalWorker {
+  TestOptNullPositionalWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullPositionalWorker([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullPositionalWorker.inProc() instead')
+  TestOptNullPositionalWorker.vm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalWorker.inProc([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalWorker.js([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalWorker.wasm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullPositionalWorker _$worker;
+
+  static final Finalizer<_$TestOptNullPositionalWorker> _finalizer =
+      Finalizer<_$TestOptNullPositionalWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullPositional
-base class TestOptNullPositionalWorkerPool
+base class _$TestOptNullPositionalWorkerPool
     extends sq.WorkerPool<TestOptNullPositionalWorker>
     with _$TestOptNullPositional$Facade
     implements TestOptNullPositional {
   // ignore: use_super_parameters
-  TestOptNullPositionalWorkerPool([
+  _$TestOptNullPositionalWorkerPool([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -601,9 +1424,8 @@ base class TestOptNullPositionalWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullPositionalWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullPositionalWorkerPool.vm([
+  _$TestOptNullPositionalWorkerPool.inProc([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -623,27 +1445,7 @@ base class TestOptNullPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalWorkerPool.inProc([
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullPositionalWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullPositionalWorkerPool.js([
+  _$TestOptNullPositionalWorkerPool.js([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -660,7 +1462,7 @@ base class TestOptNullPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalWorkerPool.wasm([
+  _$TestOptNullPositionalWorkerPool.wasm([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -678,6 +1480,202 @@ base class TestOptNullPositionalWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullPositional
+base class TestOptNullPositionalWorkerPool
+    with Releasable
+    implements _$TestOptNullPositionalWorkerPool {
+  TestOptNullPositionalWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullPositionalWorkerPool([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullPositionalWorkerPool.inProc() instead')
+  TestOptNullPositionalWorkerPool.vm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalWorkerPool.inProc([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalWorkerPool.js([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalWorkerPool.wasm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullPositionalWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullPositionalWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullPositionalWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptNullPositionalWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -728,11 +1726,11 @@ sq.WorkerService $TestOptDefPositionalInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptDefPositional
-base class TestOptDefPositionalWorker extends sq.Worker
+base class _$TestOptDefPositionalWorker extends sq.Worker
     with _$TestOptDefPositional$Invoker, _$TestOptDefPositional$Facade
     implements TestOptDefPositional {
   // ignore: use_super_parameters
-  TestOptDefPositionalWorker([
+  _$TestOptDefPositionalWorker([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -745,9 +1743,8 @@ base class TestOptDefPositionalWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptDefPositionalWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefPositionalWorker.vm([
+  _$TestOptDefPositionalWorker.inProc([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -761,21 +1758,7 @@ base class TestOptDefPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalWorker.inProc([
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptDefPositionalActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefPositionalWorker.js([
+  _$TestOptDefPositionalWorker.js([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -789,7 +1772,7 @@ base class TestOptDefPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalWorker.wasm([
+  _$TestOptDefPositionalWorker.wasm([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -806,15 +1789,194 @@ base class TestOptDefPositionalWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptDefPositional
+base class TestOptDefPositionalWorker
+    with Releasable
+    implements _$TestOptDefPositionalWorker {
+  TestOptDefPositionalWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptDefPositionalWorker([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefPositionalWorker.inProc() instead')
+  TestOptDefPositionalWorker.vm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalWorker.inProc([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalWorker.js([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalWorker.wasm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefPositionalWorker _$worker;
+
+  static final Finalizer<_$TestOptDefPositionalWorker> _finalizer =
+      Finalizer<_$TestOptDefPositionalWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptDefPositional
-base class TestOptDefPositionalWorkerPool
+base class _$TestOptDefPositionalWorkerPool
     extends sq.WorkerPool<TestOptDefPositionalWorker>
     with _$TestOptDefPositional$Facade
     implements TestOptDefPositional {
   // ignore: use_super_parameters
-  TestOptDefPositionalWorkerPool([
+  _$TestOptDefPositionalWorkerPool([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -829,9 +1991,8 @@ base class TestOptDefPositionalWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptDefPositionalWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefPositionalWorkerPool.vm([
+  _$TestOptDefPositionalWorkerPool.inProc([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -851,27 +2012,7 @@ base class TestOptDefPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalWorkerPool.inProc([
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptDefPositionalWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefPositionalWorkerPool.js([
+  _$TestOptDefPositionalWorkerPool.js([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -887,7 +2028,7 @@ base class TestOptDefPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalWorkerPool.wasm([
+  _$TestOptDefPositionalWorkerPool.wasm([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -905,6 +2046,202 @@ base class TestOptDefPositionalWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptDefPositional
+base class TestOptDefPositionalWorkerPool
+    with Releasable
+    implements _$TestOptDefPositionalWorkerPool {
+  TestOptDefPositionalWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptDefPositionalWorkerPool([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefPositionalWorkerPool.inProc() instead')
+  TestOptDefPositionalWorkerPool.vm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalWorkerPool.inProc([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalWorkerPool.js([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalWorkerPool.wasm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefPositionalWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptDefPositionalWorkerPool> _finalizer =
+      Finalizer<_$TestOptDefPositionalWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptDefPositionalWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -955,11 +2292,11 @@ sq.WorkerService $TestOptNullDefPositionalInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptNullDefPositional
-base class TestOptNullDefPositionalWorker extends sq.Worker
+base class _$TestOptNullDefPositionalWorker extends sq.Worker
     with _$TestOptNullDefPositional$Invoker, _$TestOptNullDefPositional$Facade
     implements TestOptNullDefPositional {
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorker([
+  _$TestOptNullDefPositionalWorker([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -972,9 +2309,8 @@ base class TestOptNullDefPositionalWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullDefPositionalWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorker.vm([
+  _$TestOptNullDefPositionalWorker.inProc([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -988,21 +2324,7 @@ base class TestOptNullDefPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorker.inProc([
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptNullDefPositionalActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefPositionalWorker.js([
+  _$TestOptNullDefPositionalWorker.js([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1016,7 +2338,7 @@ base class TestOptNullDefPositionalWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorker.wasm([
+  _$TestOptNullDefPositionalWorker.wasm([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1033,15 +2355,194 @@ base class TestOptNullDefPositionalWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullDefPositional
+base class TestOptNullDefPositionalWorker
+    with Releasable
+    implements _$TestOptNullDefPositionalWorker {
+  TestOptNullDefPositionalWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullDefPositionalWorker([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefPositionalWorker.inProc() instead')
+  TestOptNullDefPositionalWorker.vm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalWorker.inProc([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalWorker.js([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalWorker.wasm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefPositionalWorker _$worker;
+
+  static final Finalizer<_$TestOptNullDefPositionalWorker> _finalizer =
+      Finalizer<_$TestOptNullDefPositionalWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullDefPositional
-base class TestOptNullDefPositionalWorkerPool
+base class _$TestOptNullDefPositionalWorkerPool
     extends sq.WorkerPool<TestOptNullDefPositionalWorker>
     with _$TestOptNullDefPositional$Facade
     implements TestOptNullDefPositional {
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorkerPool([
+  _$TestOptNullDefPositionalWorkerPool([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1057,9 +2558,8 @@ base class TestOptNullDefPositionalWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullDefPositionalWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorkerPool.vm([
+  _$TestOptNullDefPositionalWorkerPool.inProc([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1079,27 +2579,7 @@ base class TestOptNullDefPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorkerPool.inProc([
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullDefPositionalWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefPositionalWorkerPool.js([
+  _$TestOptNullDefPositionalWorkerPool.js([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1119,7 +2599,7 @@ base class TestOptNullDefPositionalWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalWorkerPool.wasm([
+  _$TestOptNullDefPositionalWorkerPool.wasm([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1137,6 +2617,202 @@ base class TestOptNullDefPositionalWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullDefPositional
+base class TestOptNullDefPositionalWorkerPool
+    with Releasable
+    implements _$TestOptNullDefPositionalWorkerPool {
+  TestOptNullDefPositionalWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullDefPositionalWorkerPool([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefPositionalWorkerPool.inProc() instead')
+  TestOptNullDefPositionalWorkerPool.vm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalWorkerPool.inProc([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalWorkerPool.js([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalWorkerPool.wasm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefPositionalWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullDefPositionalWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullDefPositionalWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptNullDefPositionalWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullDefPositionalWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -1190,11 +2866,11 @@ sq.WorkerService $TestReqPositionalFieldInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestReqPositionalField
-base class TestReqPositionalFieldWorker extends sq.Worker
+base class _$TestReqPositionalFieldWorker extends sq.Worker
     with _$TestReqPositionalField$Invoker, _$TestReqPositionalField$Facade
     implements TestReqPositionalField {
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorker(
+  _$TestReqPositionalFieldWorker(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1207,9 +2883,8 @@ base class TestReqPositionalFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestReqPositionalFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorker.vm(
+  _$TestReqPositionalFieldWorker.inProc(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1223,21 +2898,7 @@ base class TestReqPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorker.inProc(
-    this.arg1, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestReqPositionalFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestReqPositionalFieldWorker.js(
+  _$TestReqPositionalFieldWorker.js(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1251,7 +2912,7 @@ base class TestReqPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorker.wasm(
+  _$TestReqPositionalFieldWorker.wasm(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1271,15 +2932,197 @@ base class TestReqPositionalFieldWorker extends sq.Worker
 
   @override
   final int arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestReqPositionalField
+base class TestReqPositionalFieldWorker
+    with Releasable
+    implements _$TestReqPositionalFieldWorker {
+  TestReqPositionalFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestReqPositionalFieldWorker(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalFieldWorker(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestReqPositionalFieldWorker.inProc() instead')
+  TestReqPositionalFieldWorker.vm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalFieldWorker.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalFieldWorker.inProc(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalFieldWorker.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalFieldWorker.js(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalFieldWorker.js(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalFieldWorker.wasm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalFieldWorker.wasm(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int get arg1 => _$worker.arg1;
+
+  final _$TestReqPositionalFieldWorker _$worker;
+
+  static final Finalizer<_$TestReqPositionalFieldWorker> _finalizer =
+      Finalizer<_$TestReqPositionalFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestReqPositionalField
-base class TestReqPositionalFieldWorkerPool
+base class _$TestReqPositionalFieldWorkerPool
     extends sq.WorkerPool<TestReqPositionalFieldWorker>
     with _$TestReqPositionalField$Facade
     implements TestReqPositionalField {
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorkerPool(
+  _$TestReqPositionalFieldWorkerPool(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1298,9 +3141,8 @@ base class TestReqPositionalFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestReqPositionalFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorkerPool.vm(
+  _$TestReqPositionalFieldWorkerPool.inProc(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1320,27 +3162,7 @@ base class TestReqPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorkerPool.inProc(
-    this.arg1, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestReqPositionalFieldWorker.inProc(
-           arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestReqPositionalFieldWorkerPool.js(
+  _$TestReqPositionalFieldWorkerPool.js(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1360,7 +3182,7 @@ base class TestReqPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalFieldWorkerPool.wasm(
+  _$TestReqPositionalFieldWorkerPool.wasm(
     this.arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1381,6 +3203,205 @@ base class TestReqPositionalFieldWorkerPool
 
   @override
   final int arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestReqPositionalField
+base class TestReqPositionalFieldWorkerPool
+    with Releasable
+    implements _$TestReqPositionalFieldWorkerPool {
+  TestReqPositionalFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestReqPositionalFieldWorkerPool(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalFieldWorkerPool(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestReqPositionalFieldWorkerPool.inProc() instead')
+  TestReqPositionalFieldWorkerPool.vm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalFieldWorkerPool.inProc(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalFieldWorkerPool.js(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalFieldWorkerPool.js(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalFieldWorkerPool.wasm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalFieldWorkerPool.wasm(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int get arg1 => _$pool.arg1;
+
+  final _$TestReqPositionalFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestReqPositionalFieldWorkerPool> _finalizer =
+      Finalizer<_$TestReqPositionalFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestReqPositionalFieldWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestReqPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestReqPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestReqPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestReqPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -1439,13 +3460,13 @@ sq.WorkerService $TestOptNullPositionalFieldInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptNullPositionalField
-base class TestOptNullPositionalFieldWorker extends sq.Worker
+base class _$TestOptNullPositionalFieldWorker extends sq.Worker
     with
         _$TestOptNullPositionalField$Invoker,
         _$TestOptNullPositionalField$Facade
     implements TestOptNullPositionalField {
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorker([
+  _$TestOptNullPositionalFieldWorker([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1458,9 +3479,8 @@ base class TestOptNullPositionalFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullPositionalFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorker.vm([
+  _$TestOptNullPositionalFieldWorker.inProc([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1474,21 +3494,7 @@ base class TestOptNullPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorker.inProc([
-    this.arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptNullPositionalFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorker.js([
+  _$TestOptNullPositionalFieldWorker.js([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1502,7 +3508,7 @@ base class TestOptNullPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorker.wasm([
+  _$TestOptNullPositionalFieldWorker.wasm([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1522,15 +3528,197 @@ base class TestOptNullPositionalFieldWorker extends sq.Worker
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullPositionalField
+base class TestOptNullPositionalFieldWorker
+    with Releasable
+    implements _$TestOptNullPositionalFieldWorker {
+  TestOptNullPositionalFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullPositionalFieldWorker([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullPositionalFieldWorker.inProc() instead')
+  TestOptNullPositionalFieldWorker.vm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalFieldWorker.inProc([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalFieldWorker.js([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalFieldWorker.wasm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$worker.arg1;
+
+  final _$TestOptNullPositionalFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullPositionalFieldWorker> _finalizer =
+      Finalizer<_$TestOptNullPositionalFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullPositionalField
-base class TestOptNullPositionalFieldWorkerPool
+base class _$TestOptNullPositionalFieldWorkerPool
     extends sq.WorkerPool<TestOptNullPositionalFieldWorker>
     with _$TestOptNullPositionalField$Facade
     implements TestOptNullPositionalField {
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorkerPool([
+  _$TestOptNullPositionalFieldWorkerPool([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1549,9 +3737,8 @@ base class TestOptNullPositionalFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullPositionalFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorkerPool.vm([
+  _$TestOptNullPositionalFieldWorkerPool.inProc([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1571,27 +3758,7 @@ base class TestOptNullPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorkerPool.inProc([
-    this.arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullPositionalFieldWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorkerPool.js([
+  _$TestOptNullPositionalFieldWorkerPool.js([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1611,7 +3778,7 @@ base class TestOptNullPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalFieldWorkerPool.wasm([
+  _$TestOptNullPositionalFieldWorkerPool.wasm([
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1632,6 +3799,206 @@ base class TestOptNullPositionalFieldWorkerPool
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullPositionalField
+base class TestOptNullPositionalFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullPositionalFieldWorkerPool {
+  TestOptNullPositionalFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullPositionalFieldWorkerPool([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullPositionalFieldWorkerPool.inProc() instead')
+  TestOptNullPositionalFieldWorkerPool.vm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalFieldWorkerPool.inProc([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalFieldWorkerPool.js([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalFieldWorkerPool.wasm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalFieldWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$pool.arg1;
+
+  final _$TestOptNullPositionalFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullPositionalFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullPositionalFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptNullPositionalFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -1687,11 +4054,11 @@ sq.WorkerService $TestOptDefPositionalFieldInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptDefPositionalField
-base class TestOptDefPositionalFieldWorker extends sq.Worker
+base class _$TestOptDefPositionalFieldWorker extends sq.Worker
     with _$TestOptDefPositionalField$Invoker, _$TestOptDefPositionalField$Facade
     implements TestOptDefPositionalField {
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorker([
+  _$TestOptDefPositionalFieldWorker([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1704,9 +4071,8 @@ base class TestOptDefPositionalFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptDefPositionalFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorker.vm([
+  _$TestOptDefPositionalFieldWorker.inProc([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1720,21 +4086,7 @@ base class TestOptDefPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorker.inProc([
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptDefPositionalFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorker.js([
+  _$TestOptDefPositionalFieldWorker.js([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1748,7 +4100,7 @@ base class TestOptDefPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorker.wasm([
+  _$TestOptDefPositionalFieldWorker.wasm([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1768,15 +4120,197 @@ base class TestOptDefPositionalFieldWorker extends sq.Worker
 
   @override
   final int arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptDefPositionalField
+base class TestOptDefPositionalFieldWorker
+    with Releasable
+    implements _$TestOptDefPositionalFieldWorker {
+  TestOptDefPositionalFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptDefPositionalFieldWorker([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefPositionalFieldWorker.inProc() instead')
+  TestOptDefPositionalFieldWorker.vm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalFieldWorker.inProc([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalFieldWorker.js([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalFieldWorker.wasm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @override
+  int get arg1 => _$worker.arg1;
+
+  final _$TestOptDefPositionalFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptDefPositionalFieldWorker> _finalizer =
+      Finalizer<_$TestOptDefPositionalFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptDefPositionalField
-base class TestOptDefPositionalFieldWorkerPool
+base class _$TestOptDefPositionalFieldWorkerPool
     extends sq.WorkerPool<TestOptDefPositionalFieldWorker>
     with _$TestOptDefPositionalField$Facade
     implements TestOptDefPositionalField {
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorkerPool([
+  _$TestOptDefPositionalFieldWorkerPool([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1795,9 +4329,8 @@ base class TestOptDefPositionalFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptDefPositionalFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorkerPool.vm([
+  _$TestOptDefPositionalFieldWorkerPool.inProc([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1817,27 +4350,7 @@ base class TestOptDefPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorkerPool.inProc([
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptDefPositionalFieldWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorkerPool.js([
+  _$TestOptDefPositionalFieldWorkerPool.js([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1857,7 +4370,7 @@ base class TestOptDefPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalFieldWorkerPool.wasm([
+  _$TestOptDefPositionalFieldWorkerPool.wasm([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1878,6 +4391,206 @@ base class TestOptDefPositionalFieldWorkerPool
 
   @override
   final int arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptDefPositionalField
+base class TestOptDefPositionalFieldWorkerPool
+    with Releasable
+    implements _$TestOptDefPositionalFieldWorkerPool {
+  TestOptDefPositionalFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptDefPositionalFieldWorkerPool([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefPositionalFieldWorkerPool.inProc() instead')
+  TestOptDefPositionalFieldWorkerPool.vm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalFieldWorkerPool.inProc([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalFieldWorkerPool.js([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalFieldWorkerPool.wasm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalFieldWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @override
+  int get arg1 => _$pool.arg1;
+
+  final _$TestOptDefPositionalFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptDefPositionalFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptDefPositionalFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptDefPositionalFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -1938,13 +4651,13 @@ sq.WorkerService $TestOptNullDefPositionalFieldInitializer(
 }
 
 /// Worker for TestOptNullDefPositionalField
-base class TestOptNullDefPositionalFieldWorker extends sq.Worker
+base class _$TestOptNullDefPositionalFieldWorker extends sq.Worker
     with
         _$TestOptNullDefPositionalField$Invoker,
         _$TestOptNullDefPositionalField$Facade
     implements TestOptNullDefPositionalField {
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorker([
+  _$TestOptNullDefPositionalFieldWorker([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1957,9 +4670,8 @@ base class TestOptNullDefPositionalFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullDefPositionalFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorker.vm([
+  _$TestOptNullDefPositionalFieldWorker.inProc([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -1973,21 +4685,7 @@ base class TestOptNullDefPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorker.inProc([
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptNullDefPositionalFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorker.js([
+  _$TestOptNullDefPositionalFieldWorker.js([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2001,7 +4699,7 @@ base class TestOptNullDefPositionalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorker.wasm([
+  _$TestOptNullDefPositionalFieldWorker.wasm([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2021,15 +4719,197 @@ base class TestOptNullDefPositionalFieldWorker extends sq.Worker
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullDefPositionalField
+base class TestOptNullDefPositionalFieldWorker
+    with Releasable
+    implements _$TestOptNullDefPositionalFieldWorker {
+  TestOptNullDefPositionalFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullDefPositionalFieldWorker([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefPositionalFieldWorker.inProc() instead')
+  TestOptNullDefPositionalFieldWorker.vm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalFieldWorker.inProc([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalFieldWorker.js([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalFieldWorker.wasm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$worker.arg1;
+
+  final _$TestOptNullDefPositionalFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullDefPositionalFieldWorker> _finalizer =
+      Finalizer<_$TestOptNullDefPositionalFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullDefPositionalField
-base class TestOptNullDefPositionalFieldWorkerPool
+base class _$TestOptNullDefPositionalFieldWorkerPool
     extends sq.WorkerPool<TestOptNullDefPositionalFieldWorker>
     with _$TestOptNullDefPositionalField$Facade
     implements TestOptNullDefPositionalField {
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorkerPool([
+  _$TestOptNullDefPositionalFieldWorkerPool([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2048,9 +4928,8 @@ base class TestOptNullDefPositionalFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullDefPositionalFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorkerPool.vm([
+  _$TestOptNullDefPositionalFieldWorkerPool.inProc([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2070,27 +4949,7 @@ base class TestOptNullDefPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorkerPool.inProc([
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullDefPositionalFieldWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorkerPool.js([
+  _$TestOptNullDefPositionalFieldWorkerPool.js([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2110,7 +4969,7 @@ base class TestOptNullDefPositionalFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalFieldWorkerPool.wasm([
+  _$TestOptNullDefPositionalFieldWorkerPool.wasm([
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2131,6 +4990,206 @@ base class TestOptNullDefPositionalFieldWorkerPool
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullDefPositionalField
+base class TestOptNullDefPositionalFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullDefPositionalFieldWorkerPool {
+  TestOptNullDefPositionalFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullDefPositionalFieldWorkerPool([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefPositionalFieldWorkerPool.inProc() instead')
+  TestOptNullDefPositionalFieldWorkerPool.vm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalFieldWorkerPool.inProc([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalFieldWorkerPool.js([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalFieldWorkerPool.wasm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalFieldWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$pool.arg1;
+
+  final _$TestOptNullDefPositionalFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullDefPositionalFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullDefPositionalFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptNullDefPositionalFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullDefPositionalFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -2192,13 +5251,13 @@ sq.WorkerService $TestReqPositionalPrivateFieldInitializer(
 }
 
 /// Worker for TestReqPositionalPrivateField
-base class TestReqPositionalPrivateFieldWorker extends sq.Worker
+base class _$TestReqPositionalPrivateFieldWorker extends sq.Worker
     with
         _$TestReqPositionalPrivateField$Invoker,
         _$TestReqPositionalPrivateField$Facade
     implements TestReqPositionalPrivateField {
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorker(
+  _$TestReqPositionalPrivateFieldWorker(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2211,9 +5270,8 @@ base class TestReqPositionalPrivateFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestReqPositionalPrivateFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorker.vm(
+  _$TestReqPositionalPrivateFieldWorker.inProc(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2227,21 +5285,7 @@ base class TestReqPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorker.inProc(
-    int arg1, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestReqPositionalPrivateFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorker.js(
+  _$TestReqPositionalPrivateFieldWorker.js(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2255,7 +5299,7 @@ base class TestReqPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorker.wasm(
+  _$TestReqPositionalPrivateFieldWorker.wasm(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2272,15 +5316,197 @@ base class TestReqPositionalPrivateFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestReqPositionalPrivateField
+base class TestReqPositionalPrivateFieldWorker
+    with Releasable
+    implements _$TestReqPositionalPrivateFieldWorker {
+  TestReqPositionalPrivateFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestReqPositionalPrivateFieldWorker(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorker(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestReqPositionalPrivateFieldWorker.inProc() instead')
+  TestReqPositionalPrivateFieldWorker.vm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalPrivateFieldWorker.inProc(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalPrivateFieldWorker.js(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorker.js(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalPrivateFieldWorker.wasm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorker.wasm(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestReqPositionalPrivateFieldWorker _$worker;
+
+  static final Finalizer<_$TestReqPositionalPrivateFieldWorker> _finalizer =
+      Finalizer<_$TestReqPositionalPrivateFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  int get _arg1 => _$worker._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestReqPositionalPrivateField
-base class TestReqPositionalPrivateFieldWorkerPool
+base class _$TestReqPositionalPrivateFieldWorkerPool
     extends sq.WorkerPool<TestReqPositionalPrivateFieldWorker>
     with _$TestReqPositionalPrivateField$Facade
     implements TestReqPositionalPrivateField {
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorkerPool(
+  _$TestReqPositionalPrivateFieldWorkerPool(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2299,9 +5525,8 @@ base class TestReqPositionalPrivateFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestReqPositionalPrivateFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorkerPool.vm(
+  _$TestReqPositionalPrivateFieldWorkerPool.inProc(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2321,27 +5546,7 @@ base class TestReqPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorkerPool.inProc(
-    int arg1, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestReqPositionalPrivateFieldWorker.inProc(
-           arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorkerPool.js(
+  _$TestReqPositionalPrivateFieldWorkerPool.js(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2361,7 +5566,7 @@ base class TestReqPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestReqPositionalPrivateFieldWorkerPool.wasm(
+  _$TestReqPositionalPrivateFieldWorkerPool.wasm(
     int arg1, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2379,6 +5584,206 @@ base class TestReqPositionalPrivateFieldWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestReqPositionalPrivateField
+base class TestReqPositionalPrivateFieldWorkerPool
+    with Releasable
+    implements _$TestReqPositionalPrivateFieldWorkerPool {
+  TestReqPositionalPrivateFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestReqPositionalPrivateFieldWorkerPool(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorkerPool(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestReqPositionalPrivateFieldWorkerPool.inProc() instead')
+  TestReqPositionalPrivateFieldWorkerPool.vm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalPrivateFieldWorkerPool.inProc(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalPrivateFieldWorkerPool.js(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorkerPool.js(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestReqPositionalPrivateFieldWorkerPool.wasm(
+    int arg1, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestReqPositionalPrivateFieldWorkerPool.wasm(
+           arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestReqPositionalPrivateFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestReqPositionalPrivateFieldWorkerPool> _finalizer =
+      Finalizer<_$TestReqPositionalPrivateFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  int get _arg1 => _$pool._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestReqPositionalPrivateFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestReqPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestReqPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestReqPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestReqPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -2442,13 +5847,13 @@ sq.WorkerService $TestOptNullPositionalPrivateFieldInitializer(
 }
 
 /// Worker for TestOptNullPositionalPrivateField
-base class TestOptNullPositionalPrivateFieldWorker extends sq.Worker
+base class _$TestOptNullPositionalPrivateFieldWorker extends sq.Worker
     with
         _$TestOptNullPositionalPrivateField$Invoker,
         _$TestOptNullPositionalPrivateField$Facade
     implements TestOptNullPositionalPrivateField {
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorker([
+  _$TestOptNullPositionalPrivateFieldWorker([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2461,9 +5866,8 @@ base class TestOptNullPositionalPrivateFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullPositionalPrivateFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorker.vm([
+  _$TestOptNullPositionalPrivateFieldWorker.inProc([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2479,23 +5883,7 @@ base class TestOptNullPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorker.inProc([
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptNullPositionalPrivateFieldActivator(
-           sq.WorkerChannelType.inProc,
-         ),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorker.js([
+  _$TestOptNullPositionalPrivateFieldWorker.js([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2509,7 +5897,7 @@ base class TestOptNullPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorker.wasm([
+  _$TestOptNullPositionalPrivateFieldWorker.wasm([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2526,15 +5914,197 @@ base class TestOptNullPositionalPrivateFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullPositionalPrivateField
+base class TestOptNullPositionalPrivateFieldWorker
+    with Releasable
+    implements _$TestOptNullPositionalPrivateFieldWorker {
+  TestOptNullPositionalPrivateFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullPositionalPrivateFieldWorker([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullPositionalPrivateFieldWorker.inProc() instead')
+  TestOptNullPositionalPrivateFieldWorker.vm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalPrivateFieldWorker.inProc([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalPrivateFieldWorker.js([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalPrivateFieldWorker.wasm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullPositionalPrivateFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullPositionalPrivateFieldWorker> _finalizer =
+      Finalizer<_$TestOptNullPositionalPrivateFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  int? get _arg1 => _$worker._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullPositionalPrivateField
-base class TestOptNullPositionalPrivateFieldWorkerPool
+base class _$TestOptNullPositionalPrivateFieldWorkerPool
     extends sq.WorkerPool<TestOptNullPositionalPrivateFieldWorker>
     with _$TestOptNullPositionalPrivateField$Facade
     implements TestOptNullPositionalPrivateField {
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorkerPool([
+  _$TestOptNullPositionalPrivateFieldWorkerPool([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2553,11 +6123,8 @@ base class TestOptNullPositionalPrivateFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated(
-    'Use TestOptNullPositionalPrivateFieldWorkerPool.inProc() instead',
-  )
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorkerPool.vm([
+  _$TestOptNullPositionalPrivateFieldWorkerPool.inProc([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2577,27 +6144,7 @@ base class TestOptNullPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorkerPool.inProc([
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullPositionalPrivateFieldWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorkerPool.js([
+  _$TestOptNullPositionalPrivateFieldWorkerPool.js([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2617,7 +6164,7 @@ base class TestOptNullPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullPositionalPrivateFieldWorkerPool.wasm([
+  _$TestOptNullPositionalPrivateFieldWorkerPool.wasm([
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2635,6 +6182,208 @@ base class TestOptNullPositionalPrivateFieldWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullPositionalPrivateField
+base class TestOptNullPositionalPrivateFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullPositionalPrivateFieldWorkerPool {
+  TestOptNullPositionalPrivateFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullPositionalPrivateFieldWorkerPool([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated(
+    'Use TestOptNullPositionalPrivateFieldWorkerPool.inProc() instead',
+  )
+  TestOptNullPositionalPrivateFieldWorkerPool.vm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalPrivateFieldWorkerPool.inProc([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalPrivateFieldWorkerPool.js([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullPositionalPrivateFieldWorkerPool.wasm([
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullPositionalPrivateFieldWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullPositionalPrivateFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullPositionalPrivateFieldWorkerPool>
+  _finalizer = Finalizer<_$TestOptNullPositionalPrivateFieldWorkerPool>((p) {
+    try {
+      _finalizer.detach(p._$detachToken);
+      p.release();
+    } catch (_) {
+      // finalizers must not throw
+    }
+  });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  int? get _arg1 => _$pool._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptNullPositionalPrivateFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -2698,13 +6447,13 @@ sq.WorkerService $TestOptDefPositionalPrivateFieldInitializer(
 }
 
 /// Worker for TestOptDefPositionalPrivateField
-base class TestOptDefPositionalPrivateFieldWorker extends sq.Worker
+base class _$TestOptDefPositionalPrivateFieldWorker extends sq.Worker
     with
         _$TestOptDefPositionalPrivateField$Invoker,
         _$TestOptDefPositionalPrivateField$Facade
     implements TestOptDefPositionalPrivateField {
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorker([
+  _$TestOptDefPositionalPrivateFieldWorker([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2717,9 +6466,8 @@ base class TestOptDefPositionalPrivateFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptDefPositionalPrivateFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorker.vm([
+  _$TestOptDefPositionalPrivateFieldWorker.inProc([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2735,23 +6483,7 @@ base class TestOptDefPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorker.inProc([
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptDefPositionalPrivateFieldActivator(
-           sq.WorkerChannelType.inProc,
-         ),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorker.js([
+  _$TestOptDefPositionalPrivateFieldWorker.js([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2765,7 +6497,7 @@ base class TestOptDefPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorker.wasm([
+  _$TestOptDefPositionalPrivateFieldWorker.wasm([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2782,15 +6514,197 @@ base class TestOptDefPositionalPrivateFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptDefPositionalPrivateField
+base class TestOptDefPositionalPrivateFieldWorker
+    with Releasable
+    implements _$TestOptDefPositionalPrivateFieldWorker {
+  TestOptDefPositionalPrivateFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptDefPositionalPrivateFieldWorker([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefPositionalPrivateFieldWorker.inProc() instead')
+  TestOptDefPositionalPrivateFieldWorker.vm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalPrivateFieldWorker.inProc([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalPrivateFieldWorker.js([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalPrivateFieldWorker.wasm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefPositionalPrivateFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptDefPositionalPrivateFieldWorker> _finalizer =
+      Finalizer<_$TestOptDefPositionalPrivateFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  int get _arg1 => _$worker._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptDefPositionalPrivateField
-base class TestOptDefPositionalPrivateFieldWorkerPool
+base class _$TestOptDefPositionalPrivateFieldWorkerPool
     extends sq.WorkerPool<TestOptDefPositionalPrivateFieldWorker>
     with _$TestOptDefPositionalPrivateField$Facade
     implements TestOptDefPositionalPrivateField {
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorkerPool([
+  _$TestOptDefPositionalPrivateFieldWorkerPool([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2809,9 +6723,8 @@ base class TestOptDefPositionalPrivateFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptDefPositionalPrivateFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorkerPool.vm([
+  _$TestOptDefPositionalPrivateFieldWorkerPool.inProc([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2831,27 +6744,7 @@ base class TestOptDefPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorkerPool.inProc([
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptDefPositionalPrivateFieldWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorkerPool.js([
+  _$TestOptDefPositionalPrivateFieldWorkerPool.js([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2871,7 +6764,7 @@ base class TestOptDefPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefPositionalPrivateFieldWorkerPool.wasm([
+  _$TestOptDefPositionalPrivateFieldWorkerPool.wasm([
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2889,6 +6782,206 @@ base class TestOptDefPositionalPrivateFieldWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptDefPositionalPrivateField
+base class TestOptDefPositionalPrivateFieldWorkerPool
+    with Releasable
+    implements _$TestOptDefPositionalPrivateFieldWorkerPool {
+  TestOptDefPositionalPrivateFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptDefPositionalPrivateFieldWorkerPool([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefPositionalPrivateFieldWorkerPool.inProc() instead')
+  TestOptDefPositionalPrivateFieldWorkerPool.vm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalPrivateFieldWorkerPool.inProc([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalPrivateFieldWorkerPool.js([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptDefPositionalPrivateFieldWorkerPool.wasm([
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptDefPositionalPrivateFieldWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefPositionalPrivateFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptDefPositionalPrivateFieldWorkerPool>
+  _finalizer = Finalizer<_$TestOptDefPositionalPrivateFieldWorkerPool>((p) {
+    try {
+      _finalizer.detach(p._$detachToken);
+      p.release();
+    } catch (_) {
+      // finalizers must not throw
+    }
+  });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  int get _arg1 => _$pool._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptDefPositionalPrivateFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptDefPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptDefPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptDefPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptDefPositionalPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -2953,13 +7046,13 @@ sq.WorkerService $TestOptNullDefPositionalPrivateFieldInitializer(
 }
 
 /// Worker for TestOptNullDefPositionalPrivateField
-base class TestOptNullDefPositionalPrivateFieldWorker extends sq.Worker
+base class _$TestOptNullDefPositionalPrivateFieldWorker extends sq.Worker
     with
         _$TestOptNullDefPositionalPrivateField$Invoker,
         _$TestOptNullDefPositionalPrivateField$Facade
     implements TestOptNullDefPositionalPrivateField {
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorker([
+  _$TestOptNullDefPositionalPrivateFieldWorker([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2974,9 +7067,8 @@ base class TestOptNullDefPositionalPrivateFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullDefPositionalPrivateFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorker.vm([
+  _$TestOptNullDefPositionalPrivateFieldWorker.inProc([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -2992,23 +7084,7 @@ base class TestOptNullDefPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorker.inProc([
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  ]) : _$startReq = [arg1],
-       super(
-         $TestOptNullDefPositionalPrivateFieldActivator(
-           sq.WorkerChannelType.inProc,
-         ),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorker.js([
+  _$TestOptNullDefPositionalPrivateFieldWorker.js([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3024,7 +7100,7 @@ base class TestOptNullDefPositionalPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorker.wasm([
+  _$TestOptNullDefPositionalPrivateFieldWorker.wasm([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3043,15 +7119,197 @@ base class TestOptNullDefPositionalPrivateFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullDefPositionalPrivateField
+base class TestOptNullDefPositionalPrivateFieldWorker
+    with Releasable
+    implements _$TestOptNullDefPositionalPrivateFieldWorker {
+  TestOptNullDefPositionalPrivateFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullDefPositionalPrivateFieldWorker([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorker(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefPositionalPrivateFieldWorker.inProc() instead')
+  TestOptNullDefPositionalPrivateFieldWorker.vm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalPrivateFieldWorker.inProc([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorker.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalPrivateFieldWorker.js([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorker.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalPrivateFieldWorker.wasm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorker.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefPositionalPrivateFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullDefPositionalPrivateFieldWorker>
+  _finalizer = Finalizer<_$TestOptNullDefPositionalPrivateFieldWorker>((w) {
+    try {
+      _finalizer.detach(w._$detachToken);
+      w.release();
+    } catch (_) {
+      // finalizers must not throw
+    }
+  });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  int? get _arg1 => _$worker._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullDefPositionalPrivateField
-base class TestOptNullDefPositionalPrivateFieldWorkerPool
+base class _$TestOptNullDefPositionalPrivateFieldWorkerPool
     extends sq.WorkerPool<TestOptNullDefPositionalPrivateFieldWorker>
     with _$TestOptNullDefPositionalPrivateField$Facade
     implements TestOptNullDefPositionalPrivateField {
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorkerPool([
+  _$TestOptNullDefPositionalPrivateFieldWorkerPool([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3070,11 +7328,8 @@ base class TestOptNullDefPositionalPrivateFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated(
-    'Use TestOptNullDefPositionalPrivateFieldWorkerPool.inProc() instead',
-  )
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorkerPool.vm([
+  _$TestOptNullDefPositionalPrivateFieldWorkerPool.inProc([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3094,27 +7349,7 @@ base class TestOptNullDefPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorkerPool.inProc([
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  ]) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullDefPositionalPrivateFieldWorker.inProc(
-           arg1,
-           threadHook,
-           exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorkerPool.js([
+  _$TestOptNullDefPositionalPrivateFieldWorkerPool.js([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3134,7 +7369,7 @@ base class TestOptNullDefPositionalPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefPositionalPrivateFieldWorkerPool.wasm([
+  _$TestOptNullDefPositionalPrivateFieldWorkerPool.wasm([
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3152,6 +7387,212 @@ base class TestOptNullDefPositionalPrivateFieldWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullDefPositionalPrivateField
+base class TestOptNullDefPositionalPrivateFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullDefPositionalPrivateFieldWorkerPool {
+  TestOptNullDefPositionalPrivateFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullDefPositionalPrivateFieldWorkerPool([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorkerPool(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  @Deprecated(
+    'Use TestOptNullDefPositionalPrivateFieldWorkerPool.inProc() instead',
+  )
+  TestOptNullDefPositionalPrivateFieldWorkerPool.vm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalPrivateFieldWorkerPool.inProc([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorkerPool.inProc(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalPrivateFieldWorkerPool.js([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorkerPool.js(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefPositionalPrivateFieldWorkerPool.wasm([
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  ]) : this._(
+         _$TestOptNullDefPositionalPrivateFieldWorkerPool.wasm(
+           arg1,
+           threadHook,
+           exceptionManager,
+           concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefPositionalPrivateFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullDefPositionalPrivateFieldWorkerPool>
+  _finalizer = Finalizer<_$TestOptNullDefPositionalPrivateFieldWorkerPool>((p) {
+    try {
+      _finalizer.detach(p._$detachToken);
+      p.release();
+    } catch (_) {
+      // finalizers must not throw
+    }
+  });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  int? get _arg1 => _$pool._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptNullDefPositionalPrivateFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullDefPositionalPrivateFieldWorker worker)
+    task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullDefPositionalPrivateFieldWorker worker)
+    task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullDefPositionalPrivateFieldWorker worker)
+    task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullDefPositionalPrivateFieldWorker worker)
+    task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -3201,11 +7642,11 @@ sq.WorkerService $TestOptNullNamedInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptNullNamed
-base class TestOptNullNamedWorker extends sq.Worker
+base class _$TestOptNullNamedWorker extends sq.Worker
     with _$TestOptNullNamed$Invoker, _$TestOptNullNamed$Facade
     implements TestOptNullNamed {
   // ignore: use_super_parameters
-  TestOptNullNamedWorker({
+  _$TestOptNullNamedWorker({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3218,9 +7659,8 @@ base class TestOptNullNamedWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullNamedWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullNamedWorker.vm({
+  _$TestOptNullNamedWorker.inProc({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3234,21 +7674,7 @@ base class TestOptNullNamedWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedWorker.inProc({
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptNullNamedActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullNamedWorker.js({
+  _$TestOptNullNamedWorker.js({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3262,7 +7688,7 @@ base class TestOptNullNamedWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedWorker.wasm({
+  _$TestOptNullNamedWorker.wasm({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3279,15 +7705,194 @@ base class TestOptNullNamedWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullNamed
+base class TestOptNullNamedWorker
+    with Releasable
+    implements _$TestOptNullNamedWorker {
+  TestOptNullNamedWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullNamedWorker({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullNamedWorker.inProc() instead')
+  TestOptNullNamedWorker.vm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedWorker.inProc({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedWorker.js({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedWorker.wasm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullNamedWorker _$worker;
+
+  static final Finalizer<_$TestOptNullNamedWorker> _finalizer =
+      Finalizer<_$TestOptNullNamedWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullNamed
-base class TestOptNullNamedWorkerPool
+base class _$TestOptNullNamedWorkerPool
     extends sq.WorkerPool<TestOptNullNamedWorker>
     with _$TestOptNullNamed$Facade
     implements TestOptNullNamed {
   // ignore: use_super_parameters
-  TestOptNullNamedWorkerPool({
+  _$TestOptNullNamedWorkerPool({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3306,9 +7911,8 @@ base class TestOptNullNamedWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullNamedWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullNamedWorkerPool.vm({
+  _$TestOptNullNamedWorkerPool.inProc({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3328,27 +7932,7 @@ base class TestOptNullNamedWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedWorkerPool.inProc({
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullNamedWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullNamedWorkerPool.js({
+  _$TestOptNullNamedWorkerPool.js({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3368,7 +7952,7 @@ base class TestOptNullNamedWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedWorkerPool.wasm({
+  _$TestOptNullNamedWorkerPool.wasm({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3386,6 +7970,202 @@ base class TestOptNullNamedWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullNamed
+base class TestOptNullNamedWorkerPool
+    with Releasable
+    implements _$TestOptNullNamedWorkerPool {
+  TestOptNullNamedWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullNamedWorkerPool({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullNamedWorkerPool.inProc() instead')
+  TestOptNullNamedWorkerPool.vm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedWorkerPool.inProc({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedWorkerPool.js({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedWorkerPool.wasm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullNamedWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullNamedWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullNamedWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptNullNamedWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -3435,11 +8215,11 @@ sq.WorkerService $TestOptDefNamedInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptDefNamed
-base class TestOptDefNamedWorker extends sq.Worker
+base class _$TestOptDefNamedWorker extends sq.Worker
     with _$TestOptDefNamed$Invoker, _$TestOptDefNamed$Facade
     implements TestOptDefNamed {
   // ignore: use_super_parameters
-  TestOptDefNamedWorker({
+  _$TestOptDefNamedWorker({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3452,9 +8232,8 @@ base class TestOptDefNamedWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptDefNamedWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefNamedWorker.vm({
+  _$TestOptDefNamedWorker.inProc({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3468,21 +8247,7 @@ base class TestOptDefNamedWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedWorker.inProc({
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptDefNamedActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefNamedWorker.js({
+  _$TestOptDefNamedWorker.js({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3496,7 +8261,7 @@ base class TestOptDefNamedWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedWorker.wasm({
+  _$TestOptDefNamedWorker.wasm({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3513,15 +8278,194 @@ base class TestOptDefNamedWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptDefNamed
+base class TestOptDefNamedWorker
+    with Releasable
+    implements _$TestOptDefNamedWorker {
+  TestOptDefNamedWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptDefNamedWorker({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefNamedWorker.inProc() instead')
+  TestOptDefNamedWorker.vm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedWorker.inProc({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedWorker.js({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedWorker.wasm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefNamedWorker _$worker;
+
+  static final Finalizer<_$TestOptDefNamedWorker> _finalizer =
+      Finalizer<_$TestOptDefNamedWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptDefNamed
-base class TestOptDefNamedWorkerPool
+base class _$TestOptDefNamedWorkerPool
     extends sq.WorkerPool<TestOptDefNamedWorker>
     with _$TestOptDefNamed$Facade
     implements TestOptDefNamed {
   // ignore: use_super_parameters
-  TestOptDefNamedWorkerPool({
+  _$TestOptDefNamedWorkerPool({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3540,9 +8484,8 @@ base class TestOptDefNamedWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptDefNamedWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefNamedWorkerPool.vm({
+  _$TestOptDefNamedWorkerPool.inProc({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3562,27 +8505,7 @@ base class TestOptDefNamedWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedWorkerPool.inProc({
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptDefNamedWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefNamedWorkerPool.js({
+  _$TestOptDefNamedWorkerPool.js({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3602,7 +8525,7 @@ base class TestOptDefNamedWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedWorkerPool.wasm({
+  _$TestOptDefNamedWorkerPool.wasm({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3620,6 +8543,202 @@ base class TestOptDefNamedWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptDefNamed
+base class TestOptDefNamedWorkerPool
+    with Releasable
+    implements _$TestOptDefNamedWorkerPool {
+  TestOptDefNamedWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptDefNamedWorkerPool({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefNamedWorkerPool.inProc() instead')
+  TestOptDefNamedWorkerPool.vm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedWorkerPool.inProc({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedWorkerPool.js({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedWorkerPool.wasm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefNamedWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptDefNamedWorkerPool> _finalizer =
+      Finalizer<_$TestOptDefNamedWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptDefNamedWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -3670,11 +8789,11 @@ sq.WorkerService $TestOptNullDefNamedInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptNullDefNamed
-base class TestOptNullDefNamedWorker extends sq.Worker
+base class _$TestOptNullDefNamedWorker extends sq.Worker
     with _$TestOptNullDefNamed$Invoker, _$TestOptNullDefNamed$Facade
     implements TestOptNullDefNamed {
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorker({
+  _$TestOptNullDefNamedWorker({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3687,9 +8806,8 @@ base class TestOptNullDefNamedWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullDefNamedWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorker.vm({
+  _$TestOptNullDefNamedWorker.inProc({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3703,21 +8821,7 @@ base class TestOptNullDefNamedWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorker.inProc({
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptNullDefNamedActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefNamedWorker.js({
+  _$TestOptNullDefNamedWorker.js({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3731,7 +8835,7 @@ base class TestOptNullDefNamedWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorker.wasm({
+  _$TestOptNullDefNamedWorker.wasm({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3748,15 +8852,194 @@ base class TestOptNullDefNamedWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullDefNamed
+base class TestOptNullDefNamedWorker
+    with Releasable
+    implements _$TestOptNullDefNamedWorker {
+  TestOptNullDefNamedWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullDefNamedWorker({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefNamedWorker.inProc() instead')
+  TestOptNullDefNamedWorker.vm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedWorker.inProc({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedWorker.js({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedWorker.wasm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefNamedWorker _$worker;
+
+  static final Finalizer<_$TestOptNullDefNamedWorker> _finalizer =
+      Finalizer<_$TestOptNullDefNamedWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullDefNamed
-base class TestOptNullDefNamedWorkerPool
+base class _$TestOptNullDefNamedWorkerPool
     extends sq.WorkerPool<TestOptNullDefNamedWorker>
     with _$TestOptNullDefNamed$Facade
     implements TestOptNullDefNamed {
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorkerPool({
+  _$TestOptNullDefNamedWorkerPool({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3775,9 +9058,8 @@ base class TestOptNullDefNamedWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullDefNamedWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorkerPool.vm({
+  _$TestOptNullDefNamedWorkerPool.inProc({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3797,27 +9079,7 @@ base class TestOptNullDefNamedWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorkerPool.inProc({
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullDefNamedWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefNamedWorkerPool.js({
+  _$TestOptNullDefNamedWorkerPool.js({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3837,7 +9099,7 @@ base class TestOptNullDefNamedWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedWorkerPool.wasm({
+  _$TestOptNullDefNamedWorkerPool.wasm({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3855,6 +9117,202 @@ base class TestOptNullDefNamedWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullDefNamed
+base class TestOptNullDefNamedWorkerPool
+    with Releasable
+    implements _$TestOptNullDefNamedWorkerPool {
+  TestOptNullDefNamedWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullDefNamedWorkerPool({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefNamedWorkerPool.inProc() instead')
+  TestOptNullDefNamedWorkerPool.vm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedWorkerPool.inProc({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedWorkerPool.js({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedWorkerPool.wasm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefNamedWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullDefNamedWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullDefNamedWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptNullDefNamedWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullDefNamedWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -3908,11 +9366,11 @@ sq.WorkerService $TestOptNullNamedFieldInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptNullNamedField
-base class TestOptNullNamedFieldWorker extends sq.Worker
+base class _$TestOptNullNamedFieldWorker extends sq.Worker
     with _$TestOptNullNamedField$Invoker, _$TestOptNullNamedField$Facade
     implements TestOptNullNamedField {
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorker({
+  _$TestOptNullNamedFieldWorker({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3925,9 +9383,8 @@ base class TestOptNullNamedFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullNamedFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorker.vm({
+  _$TestOptNullNamedFieldWorker.inProc({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3941,21 +9398,7 @@ base class TestOptNullNamedFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorker.inProc({
-    this.arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptNullNamedFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullNamedFieldWorker.js({
+  _$TestOptNullNamedFieldWorker.js({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3969,7 +9412,7 @@ base class TestOptNullNamedFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorker.wasm({
+  _$TestOptNullNamedFieldWorker.wasm({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -3989,15 +9432,197 @@ base class TestOptNullNamedFieldWorker extends sq.Worker
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullNamedField
+base class TestOptNullNamedFieldWorker
+    with Releasable
+    implements _$TestOptNullNamedFieldWorker {
+  TestOptNullNamedFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullNamedFieldWorker({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedFieldWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullNamedFieldWorker.inProc() instead')
+  TestOptNullNamedFieldWorker.vm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedFieldWorker.inProc({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedFieldWorker.js({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedFieldWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedFieldWorker.wasm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedFieldWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$worker.arg1;
+
+  final _$TestOptNullNamedFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullNamedFieldWorker> _finalizer =
+      Finalizer<_$TestOptNullNamedFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullNamedField
-base class TestOptNullNamedFieldWorkerPool
+base class _$TestOptNullNamedFieldWorkerPool
     extends sq.WorkerPool<TestOptNullNamedFieldWorker>
     with _$TestOptNullNamedField$Facade
     implements TestOptNullNamedField {
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorkerPool({
+  _$TestOptNullNamedFieldWorkerPool({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4016,9 +9641,8 @@ base class TestOptNullNamedFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullNamedFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorkerPool.vm({
+  _$TestOptNullNamedFieldWorkerPool.inProc({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4038,27 +9662,7 @@ base class TestOptNullNamedFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorkerPool.inProc({
-    this.arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullNamedFieldWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullNamedFieldWorkerPool.js({
+  _$TestOptNullNamedFieldWorkerPool.js({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4078,7 +9682,7 @@ base class TestOptNullNamedFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedFieldWorkerPool.wasm({
+  _$TestOptNullNamedFieldWorkerPool.wasm({
     this.arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4099,6 +9703,205 @@ base class TestOptNullNamedFieldWorkerPool
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullNamedField
+base class TestOptNullNamedFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullNamedFieldWorkerPool {
+  TestOptNullNamedFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullNamedFieldWorkerPool({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedFieldWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullNamedFieldWorkerPool.inProc() instead')
+  TestOptNullNamedFieldWorkerPool.vm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedFieldWorkerPool.inProc({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedFieldWorkerPool.js({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedFieldWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedFieldWorkerPool.wasm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedFieldWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$pool.arg1;
+
+  final _$TestOptNullNamedFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullNamedFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullNamedFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptNullNamedFieldWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -4152,11 +9955,11 @@ sq.WorkerService $TestOptDefNamedFieldInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptDefNamedField
-base class TestOptDefNamedFieldWorker extends sq.Worker
+base class _$TestOptDefNamedFieldWorker extends sq.Worker
     with _$TestOptDefNamedField$Invoker, _$TestOptDefNamedField$Facade
     implements TestOptDefNamedField {
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorker({
+  _$TestOptDefNamedFieldWorker({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4169,9 +9972,8 @@ base class TestOptDefNamedFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptDefNamedFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorker.vm({
+  _$TestOptDefNamedFieldWorker.inProc({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4185,21 +9987,7 @@ base class TestOptDefNamedFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorker.inProc({
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptDefNamedFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefNamedFieldWorker.js({
+  _$TestOptDefNamedFieldWorker.js({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4213,7 +10001,7 @@ base class TestOptDefNamedFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorker.wasm({
+  _$TestOptDefNamedFieldWorker.wasm({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4233,15 +10021,197 @@ base class TestOptDefNamedFieldWorker extends sq.Worker
 
   @override
   final int arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptDefNamedField
+base class TestOptDefNamedFieldWorker
+    with Releasable
+    implements _$TestOptDefNamedFieldWorker {
+  TestOptDefNamedFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptDefNamedFieldWorker({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedFieldWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefNamedFieldWorker.inProc() instead')
+  TestOptDefNamedFieldWorker.vm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedFieldWorker.inProc({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedFieldWorker.js({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedFieldWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedFieldWorker.wasm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedFieldWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int get arg1 => _$worker.arg1;
+
+  final _$TestOptDefNamedFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptDefNamedFieldWorker> _finalizer =
+      Finalizer<_$TestOptDefNamedFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptDefNamedField
-base class TestOptDefNamedFieldWorkerPool
+base class _$TestOptDefNamedFieldWorkerPool
     extends sq.WorkerPool<TestOptDefNamedFieldWorker>
     with _$TestOptDefNamedField$Facade
     implements TestOptDefNamedField {
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorkerPool({
+  _$TestOptDefNamedFieldWorkerPool({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4260,9 +10230,8 @@ base class TestOptDefNamedFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptDefNamedFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorkerPool.vm({
+  _$TestOptDefNamedFieldWorkerPool.inProc({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4282,27 +10251,7 @@ base class TestOptDefNamedFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorkerPool.inProc({
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptDefNamedFieldWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefNamedFieldWorkerPool.js({
+  _$TestOptDefNamedFieldWorkerPool.js({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4322,7 +10271,7 @@ base class TestOptDefNamedFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedFieldWorkerPool.wasm({
+  _$TestOptDefNamedFieldWorkerPool.wasm({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4343,6 +10292,205 @@ base class TestOptDefNamedFieldWorkerPool
 
   @override
   final int arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptDefNamedField
+base class TestOptDefNamedFieldWorkerPool
+    with Releasable
+    implements _$TestOptDefNamedFieldWorkerPool {
+  TestOptDefNamedFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptDefNamedFieldWorkerPool({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedFieldWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefNamedFieldWorkerPool.inProc() instead')
+  TestOptDefNamedFieldWorkerPool.vm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedFieldWorkerPool.inProc({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedFieldWorkerPool.js({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedFieldWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedFieldWorkerPool.wasm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedFieldWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int get arg1 => _$pool.arg1;
+
+  final _$TestOptDefNamedFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptDefNamedFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptDefNamedFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptDefNamedFieldWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -4396,11 +10544,11 @@ sq.WorkerService $TestOptNullDefNamedFieldInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestOptNullDefNamedField
-base class TestOptNullDefNamedFieldWorker extends sq.Worker
+base class _$TestOptNullDefNamedFieldWorker extends sq.Worker
     with _$TestOptNullDefNamedField$Invoker, _$TestOptNullDefNamedField$Facade
     implements TestOptNullDefNamedField {
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorker({
+  _$TestOptNullDefNamedFieldWorker({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4413,9 +10561,8 @@ base class TestOptNullDefNamedFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullDefNamedFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorker.vm({
+  _$TestOptNullDefNamedFieldWorker.inProc({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4429,21 +10576,7 @@ base class TestOptNullDefNamedFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorker.inProc({
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptNullDefNamedFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorker.js({
+  _$TestOptNullDefNamedFieldWorker.js({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4457,7 +10590,7 @@ base class TestOptNullDefNamedFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorker.wasm({
+  _$TestOptNullDefNamedFieldWorker.wasm({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4477,15 +10610,197 @@ base class TestOptNullDefNamedFieldWorker extends sq.Worker
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullDefNamedField
+base class TestOptNullDefNamedFieldWorker
+    with Releasable
+    implements _$TestOptNullDefNamedFieldWorker {
+  TestOptNullDefNamedFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullDefNamedFieldWorker({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefNamedFieldWorker.inProc() instead')
+  TestOptNullDefNamedFieldWorker.vm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedFieldWorker.inProc({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedFieldWorker.js({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedFieldWorker.wasm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$worker.arg1;
+
+  final _$TestOptNullDefNamedFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullDefNamedFieldWorker> _finalizer =
+      Finalizer<_$TestOptNullDefNamedFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullDefNamedField
-base class TestOptNullDefNamedFieldWorkerPool
+base class _$TestOptNullDefNamedFieldWorkerPool
     extends sq.WorkerPool<TestOptNullDefNamedFieldWorker>
     with _$TestOptNullDefNamedField$Facade
     implements TestOptNullDefNamedField {
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorkerPool({
+  _$TestOptNullDefNamedFieldWorkerPool({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4504,9 +10819,8 @@ base class TestOptNullDefNamedFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullDefNamedFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorkerPool.vm({
+  _$TestOptNullDefNamedFieldWorkerPool.inProc({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4526,27 +10840,7 @@ base class TestOptNullDefNamedFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorkerPool.inProc({
-    this.arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullDefNamedFieldWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorkerPool.js({
+  _$TestOptNullDefNamedFieldWorkerPool.js({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4566,7 +10860,7 @@ base class TestOptNullDefNamedFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedFieldWorkerPool.wasm({
+  _$TestOptNullDefNamedFieldWorkerPool.wasm({
     this.arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4587,6 +10881,205 @@ base class TestOptNullDefNamedFieldWorkerPool
 
   @override
   final int? arg1;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullDefNamedField
+base class TestOptNullDefNamedFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullDefNamedFieldWorkerPool {
+  TestOptNullDefNamedFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullDefNamedFieldWorkerPool({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefNamedFieldWorkerPool.inProc() instead')
+  TestOptNullDefNamedFieldWorkerPool.vm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedFieldWorkerPool.inProc({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedFieldWorkerPool.js({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedFieldWorkerPool.wasm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedFieldWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  int? get arg1 => _$pool.arg1;
+
+  final _$TestOptNullDefNamedFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullDefNamedFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullDefNamedFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestOptNullDefNamedFieldWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullDefNamedFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -4707,11 +11200,11 @@ sq.WorkerService $TestTypedDataInitializer(sq.WorkerRequest $req) =>
     _$TestTypedData$WorkerService();
 
 /// Worker for TestTypedData
-base class TestTypedDataWorker extends sq.Worker
+base class _$TestTypedDataWorker extends sq.Worker
     with _$TestTypedData$Invoker, _$TestTypedData$Facade
     implements TestTypedData {
   // ignore: use_super_parameters
-  TestTypedDataWorker({
+  _$TestTypedDataWorker({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -4722,9 +11215,8 @@ base class TestTypedDataWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestTypedDataWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestTypedDataWorker.vm({
+  _$TestTypedDataWorker.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -4736,19 +11228,7 @@ base class TestTypedDataWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestTypedDataWorker.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : super(
-         $TestTypedDataActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestTypedDataWorker.js({
+  _$TestTypedDataWorker.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -4760,7 +11240,7 @@ base class TestTypedDataWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestTypedDataWorker.wasm({
+  _$TestTypedDataWorker.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -4773,14 +11253,207 @@ base class TestTypedDataWorker extends sq.Worker
 
   @override
   List? getStartArgs() => null;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestTypedData
+base class TestTypedDataWorker
+    with Releasable
+    implements _$TestTypedDataWorker {
+  TestTypedDataWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestTypedDataWorker({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestTypedDataWorker(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestTypedDataWorker.inProc() instead')
+  TestTypedDataWorker.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestTypedDataWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestTypedDataWorker.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestTypedDataWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestTypedDataWorker.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestTypedDataWorker.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestTypedDataWorker.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestTypedDataWorker.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestTypedDataWorker _$worker;
+
+  static final Finalizer<_$TestTypedDataWorker> _finalizer =
+      Finalizer<_$TestTypedDataWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<typed_data.ByteBuffer?> bar(
+    List<int> bytes, {
+    String? title,
+    bool isLandscape = true,
+    List<String>? columns,
+    Map<int, double>? columnWidths,
+    typed_data.ByteData? fontData,
+    Map<int, typed_data.ByteData>? titleFonts,
+    Map<int, typed_data.ByteData>? dataFonts,
+  }) => _$worker.bar(
+    bytes,
+    title: title,
+    isLandscape: isLandscape,
+    columns: columns,
+    columnWidths: columnWidths,
+    fontData: fontData,
+    titleFonts: titleFonts,
+    dataFonts: dataFonts,
+  );
+
+  @override
+  Future<typed_data.Uint8List?> foo(
+    List<int> bytes, {
+    bool isLandscape = true,
+  }) => _$worker.foo(bytes, isLandscape: isLandscape);
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestTypedData
-base class TestTypedDataWorkerPool extends sq.WorkerPool<TestTypedDataWorker>
+base class _$TestTypedDataWorkerPool extends sq.WorkerPool<TestTypedDataWorker>
     with _$TestTypedData$Facade
     implements TestTypedData {
   // ignore: use_super_parameters
-  TestTypedDataWorkerPool({
+  _$TestTypedDataWorkerPool({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -4797,9 +11470,8 @@ base class TestTypedDataWorkerPool extends sq.WorkerPool<TestTypedDataWorker>
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestTypedDataWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestTypedDataWorkerPool.vm({
+  _$TestTypedDataWorkerPool.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -4817,25 +11489,7 @@ base class TestTypedDataWorkerPool extends sq.WorkerPool<TestTypedDataWorker>
        );
 
   // ignore: use_super_parameters
-  TestTypedDataWorkerPool.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestTypedDataWorker.inProc(
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestTypedDataWorkerPool.js({
+  _$TestTypedDataWorkerPool.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -4853,7 +11507,7 @@ base class TestTypedDataWorkerPool extends sq.WorkerPool<TestTypedDataWorker>
        );
 
   // ignore: use_super_parameters
-  TestTypedDataWorkerPool.wasm({
+  _$TestTypedDataWorkerPool.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -4898,6 +11552,219 @@ base class TestTypedDataWorkerPool extends sq.WorkerPool<TestTypedDataWorker>
     List<int> bytes, {
     bool isLandscape = true,
   }) => execute((w) => w.foo(bytes, isLandscape: isLandscape));
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestTypedData
+base class TestTypedDataWorkerPool
+    with Releasable
+    implements _$TestTypedDataWorkerPool {
+  TestTypedDataWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestTypedDataWorkerPool({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestTypedDataWorkerPool(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestTypedDataWorkerPool.inProc() instead')
+  TestTypedDataWorkerPool.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestTypedDataWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestTypedDataWorkerPool.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestTypedDataWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestTypedDataWorkerPool.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestTypedDataWorkerPool.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestTypedDataWorkerPool.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestTypedDataWorkerPool.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestTypedDataWorkerPool _$pool;
+
+  static final Finalizer<_$TestTypedDataWorkerPool> _finalizer =
+      Finalizer<_$TestTypedDataWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<typed_data.ByteBuffer?> bar(
+    List<int> bytes, {
+    String? title,
+    bool isLandscape = true,
+    List<String>? columns,
+    Map<int, double>? columnWidths,
+    typed_data.ByteData? fontData,
+    Map<int, typed_data.ByteData>? titleFonts,
+    Map<int, typed_data.ByteData>? dataFonts,
+  }) => _$pool.bar(
+    bytes,
+    title: title,
+    isLandscape: isLandscape,
+    columns: columns,
+    columnWidths: columnWidths,
+    fontData: fontData,
+    titleFonts: titleFonts,
+    dataFonts: dataFonts,
+  );
+
+  @override
+  Future<typed_data.Uint8List?> foo(
+    List<int> bytes, {
+    bool isLandscape = true,
+  }) => _$pool.foo(bytes, isLandscape: isLandscape);
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestTypedDataWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestTypedDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestTypedDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestTypedDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestTypedDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -4961,13 +11828,13 @@ sq.WorkerService $TestOptNullNamedPrivateFieldInitializer(
 }
 
 /// Worker for TestOptNullNamedPrivateField
-base class TestOptNullNamedPrivateFieldWorker extends sq.Worker
+base class _$TestOptNullNamedPrivateFieldWorker extends sq.Worker
     with
         _$TestOptNullNamedPrivateField$Invoker,
         _$TestOptNullNamedPrivateField$Facade
     implements TestOptNullNamedPrivateField {
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorker({
+  _$TestOptNullNamedPrivateFieldWorker({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4980,9 +11847,8 @@ base class TestOptNullNamedPrivateFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullNamedPrivateFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorker.vm({
+  _$TestOptNullNamedPrivateFieldWorker.inProc({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -4996,21 +11862,7 @@ base class TestOptNullNamedPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorker.inProc({
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptNullNamedPrivateFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorker.js({
+  _$TestOptNullNamedPrivateFieldWorker.js({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5024,7 +11876,7 @@ base class TestOptNullNamedPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorker.wasm({
+  _$TestOptNullNamedPrivateFieldWorker.wasm({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5041,15 +11893,197 @@ base class TestOptNullNamedPrivateFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullNamedPrivateField
+base class TestOptNullNamedPrivateFieldWorker
+    with Releasable
+    implements _$TestOptNullNamedPrivateFieldWorker {
+  TestOptNullNamedPrivateFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullNamedPrivateFieldWorker({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullNamedPrivateFieldWorker.inProc() instead')
+  TestOptNullNamedPrivateFieldWorker.vm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedPrivateFieldWorker.inProc({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedPrivateFieldWorker.js({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedPrivateFieldWorker.wasm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullNamedPrivateFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullNamedPrivateFieldWorker> _finalizer =
+      Finalizer<_$TestOptNullNamedPrivateFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  int? get _arg1 => _$worker._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullNamedPrivateField
-base class TestOptNullNamedPrivateFieldWorkerPool
+base class _$TestOptNullNamedPrivateFieldWorkerPool
     extends sq.WorkerPool<TestOptNullNamedPrivateFieldWorker>
     with _$TestOptNullNamedPrivateField$Facade
     implements TestOptNullNamedPrivateField {
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorkerPool({
+  _$TestOptNullNamedPrivateFieldWorkerPool({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5068,9 +12102,8 @@ base class TestOptNullNamedPrivateFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullNamedPrivateFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorkerPool.vm({
+  _$TestOptNullNamedPrivateFieldWorkerPool.inProc({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5090,27 +12123,7 @@ base class TestOptNullNamedPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorkerPool.inProc({
-    int? arg1,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullNamedPrivateFieldWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorkerPool.js({
+  _$TestOptNullNamedPrivateFieldWorkerPool.js({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5130,7 +12143,7 @@ base class TestOptNullNamedPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullNamedPrivateFieldWorkerPool.wasm({
+  _$TestOptNullNamedPrivateFieldWorkerPool.wasm({
     int? arg1,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5148,6 +12161,206 @@ base class TestOptNullNamedPrivateFieldWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullNamedPrivateField
+base class TestOptNullNamedPrivateFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullNamedPrivateFieldWorkerPool {
+  TestOptNullNamedPrivateFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullNamedPrivateFieldWorkerPool({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullNamedPrivateFieldWorkerPool.inProc() instead')
+  TestOptNullNamedPrivateFieldWorkerPool.vm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedPrivateFieldWorkerPool.inProc({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedPrivateFieldWorkerPool.js({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullNamedPrivateFieldWorkerPool.wasm({
+    int? arg1,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullNamedPrivateFieldWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullNamedPrivateFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullNamedPrivateFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptNullNamedPrivateFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  int? get _arg1 => _$pool._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptNullNamedPrivateFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -5211,13 +12424,13 @@ sq.WorkerService $TestOptDefNamedPrivateFieldInitializer(
 }
 
 /// Worker for TestOptDefNamedPrivateField
-base class TestOptDefNamedPrivateFieldWorker extends sq.Worker
+base class _$TestOptDefNamedPrivateFieldWorker extends sq.Worker
     with
         _$TestOptDefNamedPrivateField$Invoker,
         _$TestOptDefNamedPrivateField$Facade
     implements TestOptDefNamedPrivateField {
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorker({
+  _$TestOptDefNamedPrivateFieldWorker({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5230,9 +12443,8 @@ base class TestOptDefNamedPrivateFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptDefNamedPrivateFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorker.vm({
+  _$TestOptDefNamedPrivateFieldWorker.inProc({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5246,21 +12458,7 @@ base class TestOptDefNamedPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorker.inProc({
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptDefNamedPrivateFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorker.js({
+  _$TestOptDefNamedPrivateFieldWorker.js({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5274,7 +12472,7 @@ base class TestOptDefNamedPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorker.wasm({
+  _$TestOptDefNamedPrivateFieldWorker.wasm({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5291,15 +12489,197 @@ base class TestOptDefNamedPrivateFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptDefNamedPrivateField
+base class TestOptDefNamedPrivateFieldWorker
+    with Releasable
+    implements _$TestOptDefNamedPrivateFieldWorker {
+  TestOptDefNamedPrivateFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptDefNamedPrivateFieldWorker({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefNamedPrivateFieldWorker.inProc() instead')
+  TestOptDefNamedPrivateFieldWorker.vm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedPrivateFieldWorker.inProc({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedPrivateFieldWorker.js({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedPrivateFieldWorker.wasm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefNamedPrivateFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptDefNamedPrivateFieldWorker> _finalizer =
+      Finalizer<_$TestOptDefNamedPrivateFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  int get _arg1 => _$worker._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptDefNamedPrivateField
-base class TestOptDefNamedPrivateFieldWorkerPool
+base class _$TestOptDefNamedPrivateFieldWorkerPool
     extends sq.WorkerPool<TestOptDefNamedPrivateFieldWorker>
     with _$TestOptDefNamedPrivateField$Facade
     implements TestOptDefNamedPrivateField {
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorkerPool({
+  _$TestOptDefNamedPrivateFieldWorkerPool({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5318,9 +12698,8 @@ base class TestOptDefNamedPrivateFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptDefNamedPrivateFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorkerPool.vm({
+  _$TestOptDefNamedPrivateFieldWorkerPool.inProc({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5340,27 +12719,7 @@ base class TestOptDefNamedPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorkerPool.inProc({
-    int arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptDefNamedPrivateFieldWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorkerPool.js({
+  _$TestOptDefNamedPrivateFieldWorkerPool.js({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5380,7 +12739,7 @@ base class TestOptDefNamedPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptDefNamedPrivateFieldWorkerPool.wasm({
+  _$TestOptDefNamedPrivateFieldWorkerPool.wasm({
     int arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5398,6 +12757,206 @@ base class TestOptDefNamedPrivateFieldWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptDefNamedPrivateField
+base class TestOptDefNamedPrivateFieldWorkerPool
+    with Releasable
+    implements _$TestOptDefNamedPrivateFieldWorkerPool {
+  TestOptDefNamedPrivateFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptDefNamedPrivateFieldWorkerPool({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptDefNamedPrivateFieldWorkerPool.inProc() instead')
+  TestOptDefNamedPrivateFieldWorkerPool.vm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedPrivateFieldWorkerPool.inProc({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedPrivateFieldWorkerPool.js({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptDefNamedPrivateFieldWorkerPool.wasm({
+    int arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptDefNamedPrivateFieldWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptDefNamedPrivateFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptDefNamedPrivateFieldWorkerPool> _finalizer =
+      Finalizer<_$TestOptDefNamedPrivateFieldWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  int get _arg1 => _$pool._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptDefNamedPrivateFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -5461,13 +13020,13 @@ sq.WorkerService $TestOptNullDefNamedPrivateFieldInitializer(
 }
 
 /// Worker for TestOptNullDefNamedPrivateField
-base class TestOptNullDefNamedPrivateFieldWorker extends sq.Worker
+base class _$TestOptNullDefNamedPrivateFieldWorker extends sq.Worker
     with
         _$TestOptNullDefNamedPrivateField$Invoker,
         _$TestOptNullDefNamedPrivateField$Facade
     implements TestOptNullDefNamedPrivateField {
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorker({
+  _$TestOptNullDefNamedPrivateFieldWorker({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5480,9 +13039,8 @@ base class TestOptNullDefNamedPrivateFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestOptNullDefNamedPrivateFieldWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorker.vm({
+  _$TestOptNullDefNamedPrivateFieldWorker.inProc({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5496,21 +13054,7 @@ base class TestOptNullDefNamedPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorker.inProc({
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [arg1],
-       super(
-         $TestOptNullDefNamedPrivateFieldActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorker.js({
+  _$TestOptNullDefNamedPrivateFieldWorker.js({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5524,7 +13068,7 @@ base class TestOptNullDefNamedPrivateFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorker.wasm({
+  _$TestOptNullDefNamedPrivateFieldWorker.wasm({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5541,15 +13085,197 @@ base class TestOptNullDefNamedPrivateFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullDefNamedPrivateField
+base class TestOptNullDefNamedPrivateFieldWorker
+    with Releasable
+    implements _$TestOptNullDefNamedPrivateFieldWorker {
+  TestOptNullDefNamedPrivateFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullDefNamedPrivateFieldWorker({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorker(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefNamedPrivateFieldWorker.inProc() instead')
+  TestOptNullDefNamedPrivateFieldWorker.vm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateFieldWorker.inProc({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorker.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateFieldWorker.js({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorker.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateFieldWorker.wasm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorker.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefNamedPrivateFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullDefNamedPrivateFieldWorker> _finalizer =
+      Finalizer<_$TestOptNullDefNamedPrivateFieldWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  int? get _arg1 => _$worker._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestOptNullDefNamedPrivateField
-base class TestOptNullDefNamedPrivateFieldWorkerPool
+base class _$TestOptNullDefNamedPrivateFieldWorkerPool
     extends sq.WorkerPool<TestOptNullDefNamedPrivateFieldWorker>
     with _$TestOptNullDefNamedPrivateField$Facade
     implements TestOptNullDefNamedPrivateField {
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorkerPool({
+  _$TestOptNullDefNamedPrivateFieldWorkerPool({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5568,9 +13294,8 @@ base class TestOptNullDefNamedPrivateFieldWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestOptNullDefNamedPrivateFieldWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorkerPool.vm({
+  _$TestOptNullDefNamedPrivateFieldWorkerPool.inProc({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5590,27 +13315,7 @@ base class TestOptNullDefNamedPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorkerPool.inProc({
-    int? arg1 = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestOptNullDefNamedPrivateFieldWorker.inProc(
-           arg1: arg1,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorkerPool.js({
+  _$TestOptNullDefNamedPrivateFieldWorkerPool.js({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5630,7 +13335,7 @@ base class TestOptNullDefNamedPrivateFieldWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateFieldWorkerPool.wasm({
+  _$TestOptNullDefNamedPrivateFieldWorkerPool.wasm({
     int? arg1 = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5648,6 +13353,206 @@ base class TestOptNullDefNamedPrivateFieldWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestOptNullDefNamedPrivateField
+base class TestOptNullDefNamedPrivateFieldWorkerPool
+    with Releasable
+    implements _$TestOptNullDefNamedPrivateFieldWorkerPool {
+  TestOptNullDefNamedPrivateFieldWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestOptNullDefNamedPrivateFieldWorkerPool({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorkerPool(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestOptNullDefNamedPrivateFieldWorkerPool.inProc() instead')
+  TestOptNullDefNamedPrivateFieldWorkerPool.vm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateFieldWorkerPool.inProc({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorkerPool.inProc(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateFieldWorkerPool.js({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorkerPool.js(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateFieldWorkerPool.wasm({
+    int? arg1 = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateFieldWorkerPool.wasm(
+           arg1: arg1,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefNamedPrivateFieldWorkerPool _$pool;
+
+  static final Finalizer<_$TestOptNullDefNamedPrivateFieldWorkerPool>
+  _finalizer = Finalizer<_$TestOptNullDefNamedPrivateFieldWorkerPool>((p) {
+    try {
+      _finalizer.detach(p._$detachToken);
+      p.release();
+    } catch (_) {
+      // finalizers must not throw
+    }
+  });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  int? get _arg1 => _$pool._arg1;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([
+    bool Function(TestOptNullDefNamedPrivateFieldWorker worker)? predicate,
+  ]) => _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestOptNullDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestOptNullDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestOptNullDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestOptNullDefNamedPrivateFieldWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -5712,11 +13617,11 @@ sq.WorkerService $TestPrefixedImportTypeInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestPrefixedImportType
-base class TestPrefixedImportTypeWorker extends sq.Worker
+base class _$TestPrefixedImportTypeWorker extends sq.Worker
     with _$TestPrefixedImportType$Invoker, _$TestPrefixedImportType$Facade
     implements TestPrefixedImportType {
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorker(
+  _$TestPrefixedImportTypeWorker(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5732,9 +13637,8 @@ base class TestPrefixedImportTypeWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestPrefixedImportTypeWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorker.vm(
+  _$TestPrefixedImportTypeWorker.inProc(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5751,24 +13655,7 @@ base class TestPrefixedImportTypeWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorker.inProc(
-    this.typedData, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = (() {
-         final $sr = _$Ser(contextAware: false);
-         return [$sr.$0(typedData)];
-       })(),
-       super(
-         $TestPrefixedImportTypeActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestPrefixedImportTypeWorker.js(
+  _$TestPrefixedImportTypeWorker.js(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5785,7 +13672,7 @@ base class TestPrefixedImportTypeWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorker.wasm(
+  _$TestPrefixedImportTypeWorker.wasm(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5808,15 +13695,200 @@ base class TestPrefixedImportTypeWorker extends sq.Worker
 
   @override
   final typed_data.Int8List typedData;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestPrefixedImportType
+base class TestPrefixedImportTypeWorker
+    with Releasable
+    implements _$TestPrefixedImportTypeWorker {
+  TestPrefixedImportTypeWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestPrefixedImportTypeWorker(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestPrefixedImportTypeWorker(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestPrefixedImportTypeWorker.inProc() instead')
+  TestPrefixedImportTypeWorker.vm(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestPrefixedImportTypeWorker.inProc(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestPrefixedImportTypeWorker.inProc(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestPrefixedImportTypeWorker.inProc(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestPrefixedImportTypeWorker.js(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestPrefixedImportTypeWorker.js(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestPrefixedImportTypeWorker.wasm(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestPrefixedImportTypeWorker.wasm(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  typed_data.Int8List get typedData => _$worker.typedData;
+
+  final _$TestPrefixedImportTypeWorker _$worker;
+
+  static final Finalizer<_$TestPrefixedImportTypeWorker> _finalizer =
+      Finalizer<_$TestPrefixedImportTypeWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<typed_data.Int8List?> getTypedData() => _$worker.getTypedData();
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestPrefixedImportType
-base class TestPrefixedImportTypeWorkerPool
+base class _$TestPrefixedImportTypeWorkerPool
     extends sq.WorkerPool<TestPrefixedImportTypeWorker>
     with _$TestPrefixedImportType$Facade
     implements TestPrefixedImportType {
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorkerPool(
+  _$TestPrefixedImportTypeWorkerPool(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5835,9 +13907,8 @@ base class TestPrefixedImportTypeWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestPrefixedImportTypeWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorkerPool.vm(
+  _$TestPrefixedImportTypeWorkerPool.inProc(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5857,27 +13928,7 @@ base class TestPrefixedImportTypeWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorkerPool.inProc(
-    this.typedData, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestPrefixedImportTypeWorker.inProc(
-           typedData,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestPrefixedImportTypeWorkerPool.js(
+  _$TestPrefixedImportTypeWorkerPool.js(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5897,7 +13948,7 @@ base class TestPrefixedImportTypeWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestPrefixedImportTypeWorkerPool.wasm(
+  _$TestPrefixedImportTypeWorkerPool.wasm(
     this.typedData, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -5922,6 +13973,208 @@ base class TestPrefixedImportTypeWorkerPool
   @override
   Future<typed_data.Int8List?> getTypedData() =>
       execute((w) => w.getTypedData());
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestPrefixedImportType
+base class TestPrefixedImportTypeWorkerPool
+    with Releasable
+    implements _$TestPrefixedImportTypeWorkerPool {
+  TestPrefixedImportTypeWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestPrefixedImportTypeWorkerPool(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestPrefixedImportTypeWorkerPool(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestPrefixedImportTypeWorkerPool.inProc() instead')
+  TestPrefixedImportTypeWorkerPool.vm(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestPrefixedImportTypeWorkerPool.inProc(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestPrefixedImportTypeWorkerPool.inProc(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestPrefixedImportTypeWorkerPool.inProc(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestPrefixedImportTypeWorkerPool.js(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestPrefixedImportTypeWorkerPool.js(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestPrefixedImportTypeWorkerPool.wasm(
+    typed_data.Int8List typedData, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestPrefixedImportTypeWorkerPool.wasm(
+           typedData,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  typed_data.Int8List get typedData => _$pool.typedData;
+
+  final _$TestPrefixedImportTypeWorkerPool _$pool;
+
+  static final Finalizer<_$TestPrefixedImportTypeWorkerPool> _finalizer =
+      Finalizer<_$TestPrefixedImportTypeWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<typed_data.Int8List?> getTypedData() => _$pool.getTypedData();
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestPrefixedImportTypeWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestPrefixedImportTypeWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestPrefixedImportTypeWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestPrefixedImportTypeWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestPrefixedImportTypeWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -6012,13 +14265,13 @@ sq.WorkerService $TestOptNullDefNamedPrivateNonFinalFieldInitializer(
 }
 
 /// Worker for TestOptNullDefNamedPrivateNonFinalField
-base class TestOptNullDefNamedPrivateNonFinalFieldWorker extends sq.Worker
+base class _$TestOptNullDefNamedPrivateNonFinalFieldWorker extends sq.Worker
     with
         _$TestOptNullDefNamedPrivateNonFinalField$Invoker,
         _$TestOptNullDefNamedPrivateNonFinalField$Facade
     implements TestOptNullDefNamedPrivateNonFinalField {
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateNonFinalFieldWorker({
+  _$TestOptNullDefNamedPrivateNonFinalFieldWorker({
     int? state = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6033,11 +14286,8 @@ base class TestOptNullDefNamedPrivateNonFinalFieldWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated(
-    'Use TestOptNullDefNamedPrivateNonFinalFieldWorker.inProc() instead',
-  )
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateNonFinalFieldWorker.vm({
+  _$TestOptNullDefNamedPrivateNonFinalFieldWorker.inProc({
     int? state = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6053,23 +14303,7 @@ base class TestOptNullDefNamedPrivateNonFinalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateNonFinalFieldWorker.inProc({
-    int? state = 0,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [state],
-       super(
-         $TestOptNullDefNamedPrivateNonFinalFieldActivator(
-           sq.WorkerChannelType.inProc,
-         ),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateNonFinalFieldWorker.js({
+  _$TestOptNullDefNamedPrivateNonFinalFieldWorker.js({
     int? state = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6085,7 +14319,7 @@ base class TestOptNullDefNamedPrivateNonFinalFieldWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestOptNullDefNamedPrivateNonFinalFieldWorker.wasm({
+  _$TestOptNullDefNamedPrivateNonFinalFieldWorker.wasm({
     int? state = 0,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6104,6 +14338,199 @@ base class TestOptNullDefNamedPrivateNonFinalFieldWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestOptNullDefNamedPrivateNonFinalField
+base class TestOptNullDefNamedPrivateNonFinalFieldWorker
+    with Releasable
+    implements _$TestOptNullDefNamedPrivateNonFinalFieldWorker {
+  TestOptNullDefNamedPrivateNonFinalFieldWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestOptNullDefNamedPrivateNonFinalFieldWorker({
+    int? state = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateNonFinalFieldWorker(
+           state: state,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated(
+    'Use TestOptNullDefNamedPrivateNonFinalFieldWorker.inProc() instead',
+  )
+  TestOptNullDefNamedPrivateNonFinalFieldWorker.vm({
+    int? state = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateNonFinalFieldWorker.inProc(
+           state: state,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateNonFinalFieldWorker.inProc({
+    int? state = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateNonFinalFieldWorker.inProc(
+           state: state,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateNonFinalFieldWorker.js({
+    int? state = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateNonFinalFieldWorker.js(
+           state: state,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestOptNullDefNamedPrivateNonFinalFieldWorker.wasm({
+    int? state = 0,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestOptNullDefNamedPrivateNonFinalFieldWorker.wasm(
+           state: state,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestOptNullDefNamedPrivateNonFinalFieldWorker _$worker;
+
+  static final Finalizer<_$TestOptNullDefNamedPrivateNonFinalFieldWorker>
+  _finalizer = Finalizer<_$TestOptNullDefNamedPrivateNonFinalFieldWorker>((w) {
+    try {
+      _finalizer.detach(w._$detachToken);
+      w.release();
+    } catch (_) {
+      // finalizers must not throw
+    }
+  });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<int?> getState() => _$worker.getState();
+
+  @override
+  Future<void> setState(int? state) => _$worker.setState(state);
+
+  @override
+  int? get _state => _$worker._state;
+
+  @override
+  set _state(void $value) => _$worker._state = $value;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -6163,11 +14590,11 @@ sq.WorkerService $TestInstallableInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestInstallable
-base class TestInstallableWorker extends sq.Worker
+base class _$TestInstallableWorker extends sq.Worker
     with _$TestInstallable$Invoker, _$TestInstallable$Facade
     implements TestInstallable {
   // ignore: use_super_parameters
-  TestInstallableWorker(
+  _$TestInstallableWorker(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6180,9 +14607,8 @@ base class TestInstallableWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestInstallableWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestInstallableWorker.vm(
+  _$TestInstallableWorker.inProc(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6196,21 +14622,7 @@ base class TestInstallableWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestInstallableWorker.inProc(
-    int delay, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [delay],
-       super(
-         $TestInstallableActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestInstallableWorker.js(
+  _$TestInstallableWorker.js(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6224,7 +14636,7 @@ base class TestInstallableWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestInstallableWorker.wasm(
+  _$TestInstallableWorker.wasm(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6241,15 +14653,203 @@ base class TestInstallableWorker extends sq.Worker
 
   @override
   List? getStartArgs() => _$startReq;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestInstallable
+base class TestInstallableWorker
+    with Releasable
+    implements _$TestInstallableWorker {
+  TestInstallableWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestInstallableWorker(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestInstallableWorker(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestInstallableWorker.inProc() instead')
+  TestInstallableWorker.vm(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestInstallableWorker.inProc(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestInstallableWorker.inProc(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestInstallableWorker.inProc(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestInstallableWorker.js(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestInstallableWorker.js(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestInstallableWorker.wasm(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestInstallableWorker.wasm(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestInstallableWorker _$worker;
+
+  static final Finalizer<_$TestInstallableWorker> _finalizer =
+      Finalizer<_$TestInstallableWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  FutureOr<void> install() => _$worker.install();
+
+  @override
+  FutureOr<void> uninstall() => _$worker.uninstall();
+
+  @override
+  int get _delay => _$worker._delay;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestInstallable
-base class TestInstallableWorkerPool
+base class _$TestInstallableWorkerPool
     extends sq.WorkerPool<TestInstallableWorker>
     with _$TestInstallable$Facade
     implements TestInstallable {
   // ignore: use_super_parameters
-  TestInstallableWorkerPool(
+  _$TestInstallableWorkerPool(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6268,9 +14868,8 @@ base class TestInstallableWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestInstallableWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestInstallableWorkerPool.vm(
+  _$TestInstallableWorkerPool.inProc(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6290,27 +14889,7 @@ base class TestInstallableWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestInstallableWorkerPool.inProc(
-    int delay, {
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestInstallableWorker.inProc(
-           delay,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestInstallableWorkerPool.js(
+  _$TestInstallableWorkerPool.js(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6330,7 +14909,7 @@ base class TestInstallableWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestInstallableWorkerPool.wasm(
+  _$TestInstallableWorkerPool.wasm(
     int delay, {
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6348,6 +14927,211 @@ base class TestInstallableWorkerPool
          concurrencySettings: concurrencySettings,
          exceptionManager: exceptionManager,
        );
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestInstallable
+base class TestInstallableWorkerPool
+    with Releasable
+    implements _$TestInstallableWorkerPool {
+  TestInstallableWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestInstallableWorkerPool(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestInstallableWorkerPool(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestInstallableWorkerPool.inProc() instead')
+  TestInstallableWorkerPool.vm(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestInstallableWorkerPool.inProc(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestInstallableWorkerPool.inProc(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestInstallableWorkerPool.inProc(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestInstallableWorkerPool.js(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestInstallableWorkerPool.js(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestInstallableWorkerPool.wasm(
+    int delay, {
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestInstallableWorkerPool.wasm(
+           delay,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestInstallableWorkerPool _$pool;
+
+  static final Finalizer<_$TestInstallableWorkerPool> _finalizer =
+      Finalizer<_$TestInstallableWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  FutureOr<void> install() => _$pool.install();
+
+  @override
+  FutureOr<void> uninstall() => _$pool.uninstall();
+
+  @override
+  int get _delay => _$pool._delay;
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestInstallableWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestInstallableWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestInstallableWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestInstallableWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestInstallableWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -6480,11 +15264,11 @@ sq.WorkerService $TestRecordTypesInitializer(sq.WorkerRequest $req) =>
     _$TestRecordTypes$WorkerService();
 
 /// Worker for TestRecordTypes
-base class TestRecordTypesWorker extends sq.Worker
+base class _$TestRecordTypesWorker extends sq.Worker
     with _$TestRecordTypes$Invoker, _$TestRecordTypes$Facade
     implements TestRecordTypes {
   // ignore: use_super_parameters
-  TestRecordTypesWorker({
+  _$TestRecordTypesWorker({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -6495,9 +15279,8 @@ base class TestRecordTypesWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestRecordTypesWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestRecordTypesWorker.vm({
+  _$TestRecordTypesWorker.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -6509,19 +15292,7 @@ base class TestRecordTypesWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestRecordTypesWorker.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : super(
-         $TestRecordTypesActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestRecordTypesWorker.js({
+  _$TestRecordTypesWorker.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -6533,7 +15304,7 @@ base class TestRecordTypesWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestRecordTypesWorker.wasm({
+  _$TestRecordTypesWorker.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -6546,15 +15317,197 @@ base class TestRecordTypesWorker extends sq.Worker
 
   @override
   List? getStartArgs() => null;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestRecordTypes
+base class TestRecordTypesWorker
+    with Releasable
+    implements _$TestRecordTypesWorker {
+  TestRecordTypesWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestRecordTypesWorker({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRecordTypesWorker(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestRecordTypesWorker.inProc() instead')
+  TestRecordTypesWorker.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRecordTypesWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRecordTypesWorker.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRecordTypesWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRecordTypesWorker.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRecordTypesWorker.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRecordTypesWorker.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRecordTypesWorker.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestRecordTypesWorker _$worker;
+
+  static final Finalizer<_$TestRecordTypesWorker> _finalizer =
+      Finalizer<_$TestRecordTypesWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<(int, {List<int> items})> both() => _$worker.both();
+
+  @override
+  Future<bool> input(
+    (int, {List<int> items}) both,
+    (int, List<dynamic>) pos,
+    ({int count, List<dynamic> items}) named,
+  ) => _$worker.input(both, pos, named);
+
+  @override
+  Future<({int count, List<dynamic> items})> named() => _$worker.named();
+
+  @override
+  Future<(int, List<dynamic>)> unnamed() => _$worker.unnamed();
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestRecordTypes
-base class TestRecordTypesWorkerPool
+base class _$TestRecordTypesWorkerPool
     extends sq.WorkerPool<TestRecordTypesWorker>
     with _$TestRecordTypes$Facade
     implements TestRecordTypes {
   // ignore: use_super_parameters
-  TestRecordTypesWorkerPool({
+  _$TestRecordTypesWorkerPool({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -6571,9 +15524,8 @@ base class TestRecordTypesWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestRecordTypesWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestRecordTypesWorkerPool.vm({
+  _$TestRecordTypesWorkerPool.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -6591,25 +15543,7 @@ base class TestRecordTypesWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestRecordTypesWorkerPool.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestRecordTypesWorker.inProc(
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestRecordTypesWorkerPool.js({
+  _$TestRecordTypesWorkerPool.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -6627,7 +15561,7 @@ base class TestRecordTypesWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestRecordTypesWorkerPool.wasm({
+  _$TestRecordTypesWorkerPool.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -6660,6 +15594,208 @@ base class TestRecordTypesWorkerPool
 
   @override
   Future<(int, List<dynamic>)> unnamed() => execute((w) => w.unnamed());
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestRecordTypes
+base class TestRecordTypesWorkerPool
+    with Releasable
+    implements _$TestRecordTypesWorkerPool {
+  TestRecordTypesWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestRecordTypesWorkerPool({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRecordTypesWorkerPool(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestRecordTypesWorkerPool.inProc() instead')
+  TestRecordTypesWorkerPool.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRecordTypesWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRecordTypesWorkerPool.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRecordTypesWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRecordTypesWorkerPool.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRecordTypesWorkerPool.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRecordTypesWorkerPool.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRecordTypesWorkerPool.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestRecordTypesWorkerPool _$pool;
+
+  static final Finalizer<_$TestRecordTypesWorkerPool> _finalizer =
+      Finalizer<_$TestRecordTypesWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<(int, {List<int> items})> both() => _$pool.both();
+
+  @override
+  Future<bool> input(
+    (int, {List<int> items}) both,
+    (int, List<dynamic>) pos,
+    ({int count, List<dynamic> items}) named,
+  ) => _$pool.input(both, pos, named);
+
+  @override
+  Future<({int count, List<dynamic> items})> named() => _$pool.named();
+
+  @override
+  Future<(int, List<dynamic>)> unnamed() => _$pool.unnamed();
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestRecordTypesWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestRecordTypesWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestRecordTypesWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestRecordTypesWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestRecordTypesWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -6718,11 +15854,11 @@ sq.WorkerService $TestRequiredSuperParamInitializer(sq.WorkerRequest $req) {
 }
 
 /// Worker for TestRequiredSuperParam
-base class TestRequiredSuperParamWorker extends sq.Worker
+base class _$TestRequiredSuperParamWorker extends sq.Worker
     with _$TestRequiredSuperParam$Invoker, _$TestRequiredSuperParam$Facade
     implements TestRequiredSuperParam {
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorker({
+  _$TestRequiredSuperParamWorker({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6735,9 +15871,8 @@ base class TestRequiredSuperParamWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestRequiredSuperParamWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorker.vm({
+  _$TestRequiredSuperParamWorker.inProc({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6751,21 +15886,7 @@ base class TestRequiredSuperParamWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorker.inProc({
-    required this.path,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : _$startReq = [path],
-       super(
-         $TestRequiredSuperParamActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestRequiredSuperParamWorker.js({
+  _$TestRequiredSuperParamWorker.js({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6779,7 +15900,7 @@ base class TestRequiredSuperParamWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorker.wasm({
+  _$TestRequiredSuperParamWorker.wasm({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6799,15 +15920,200 @@ base class TestRequiredSuperParamWorker extends sq.Worker
 
   @override
   final String path;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestRequiredSuperParam
+base class TestRequiredSuperParamWorker
+    with Releasable
+    implements _$TestRequiredSuperParamWorker {
+  TestRequiredSuperParamWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestRequiredSuperParamWorker({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRequiredSuperParamWorker(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestRequiredSuperParamWorker.inProc() instead')
+  TestRequiredSuperParamWorker.vm({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRequiredSuperParamWorker.inProc(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRequiredSuperParamWorker.inProc({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRequiredSuperParamWorker.inProc(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRequiredSuperParamWorker.js({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRequiredSuperParamWorker.js(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRequiredSuperParamWorker.wasm({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestRequiredSuperParamWorker.wasm(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  String get path => _$worker.path;
+
+  final _$TestRequiredSuperParamWorker _$worker;
+
+  static final Finalizer<_$TestRequiredSuperParamWorker> _finalizer =
+      Finalizer<_$TestRequiredSuperParamWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List<dynamic> get _$startReq => const [];
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<void> clear() => _$worker.clear();
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestRequiredSuperParam
-base class TestRequiredSuperParamWorkerPool
+base class _$TestRequiredSuperParamWorkerPool
     extends sq.WorkerPool<TestRequiredSuperParamWorker>
     with _$TestRequiredSuperParam$Facade
     implements TestRequiredSuperParam {
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorkerPool({
+  _$TestRequiredSuperParamWorkerPool({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6826,9 +16132,8 @@ base class TestRequiredSuperParamWorkerPool
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestRequiredSuperParamWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorkerPool.vm({
+  _$TestRequiredSuperParamWorkerPool.inProc({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6848,27 +16153,7 @@ base class TestRequiredSuperParamWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorkerPool.inProc({
-    required this.path,
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestRequiredSuperParamWorker.inProc(
-           path: path,
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestRequiredSuperParamWorkerPool.js({
+  _$TestRequiredSuperParamWorkerPool.js({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6888,7 +16173,7 @@ base class TestRequiredSuperParamWorkerPool
        );
 
   // ignore: use_super_parameters
-  TestRequiredSuperParamWorkerPool.wasm({
+  _$TestRequiredSuperParamWorkerPool.wasm({
     required this.path,
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
@@ -6912,6 +16197,208 @@ base class TestRequiredSuperParamWorkerPool
 
   @override
   Future<void> clear() => execute((w) => w.clear());
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestRequiredSuperParam
+base class TestRequiredSuperParamWorkerPool
+    with Releasable
+    implements _$TestRequiredSuperParamWorkerPool {
+  TestRequiredSuperParamWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestRequiredSuperParamWorkerPool({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRequiredSuperParamWorkerPool(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestRequiredSuperParamWorkerPool.inProc() instead')
+  TestRequiredSuperParamWorkerPool.vm({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRequiredSuperParamWorkerPool.inProc(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRequiredSuperParamWorkerPool.inProc({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRequiredSuperParamWorkerPool.inProc(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRequiredSuperParamWorkerPool.js({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRequiredSuperParamWorkerPool.js(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestRequiredSuperParamWorkerPool.wasm({
+    required String path,
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestRequiredSuperParamWorkerPool.wasm(
+           path: path,
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @override
+  String get path => _$pool.path;
+
+  final _$TestRequiredSuperParamWorkerPool _$pool;
+
+  static final Finalizer<_$TestRequiredSuperParamWorkerPool> _finalizer =
+      Finalizer<_$TestRequiredSuperParamWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<void> clear() => _$pool.clear();
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestRequiredSuperParamWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestRequiredSuperParamWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestRequiredSuperParamWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestRequiredSuperParamWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestRequiredSuperParamWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -6978,11 +16465,11 @@ sq.WorkerService $TestBigIntInitializer(sq.WorkerRequest $req) =>
     _$TestBigInt$WorkerService();
 
 /// Worker for TestBigInt
-base class TestBigIntWorker extends sq.Worker
+base class _$TestBigIntWorker extends sq.Worker
     with _$TestBigInt$Invoker, _$TestBigInt$Facade
     implements TestBigInt {
   // ignore: use_super_parameters
-  TestBigIntWorker({
+  _$TestBigIntWorker({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -6993,9 +16480,8 @@ base class TestBigIntWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestBigIntWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestBigIntWorker.vm({
+  _$TestBigIntWorker.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -7007,19 +16493,7 @@ base class TestBigIntWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestBigIntWorker.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : super(
-         $TestBigIntActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestBigIntWorker.js({
+  _$TestBigIntWorker.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -7031,7 +16505,7 @@ base class TestBigIntWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestBigIntWorker.wasm({
+  _$TestBigIntWorker.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -7044,14 +16518,181 @@ base class TestBigIntWorker extends sq.Worker
 
   @override
   List? getStartArgs() => null;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestBigInt
+base class TestBigIntWorker with Releasable implements _$TestBigIntWorker {
+  TestBigIntWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestBigIntWorker({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestBigIntWorker(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestBigIntWorker.inProc() instead')
+  TestBigIntWorker.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestBigIntWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestBigIntWorker.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestBigIntWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestBigIntWorker.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestBigIntWorker.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestBigIntWorker.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestBigIntWorker.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestBigIntWorker _$worker;
+
+  static final Finalizer<_$TestBigIntWorker> _finalizer =
+      Finalizer<_$TestBigIntWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<BigInt> add(BigInt a, BigInt b) => _$worker.add(a, b);
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestBigInt
-base class TestBigIntWorkerPool extends sq.WorkerPool<TestBigIntWorker>
+base class _$TestBigIntWorkerPool extends sq.WorkerPool<TestBigIntWorker>
     with _$TestBigInt$Facade
     implements TestBigInt {
   // ignore: use_super_parameters
-  TestBigIntWorkerPool({
+  _$TestBigIntWorkerPool({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7068,9 +16709,8 @@ base class TestBigIntWorkerPool extends sq.WorkerPool<TestBigIntWorker>
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestBigIntWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestBigIntWorkerPool.vm({
+  _$TestBigIntWorkerPool.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7088,25 +16728,7 @@ base class TestBigIntWorkerPool extends sq.WorkerPool<TestBigIntWorker>
        );
 
   // ignore: use_super_parameters
-  TestBigIntWorkerPool.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestBigIntWorker.inProc(
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestBigIntWorkerPool.js({
+  _$TestBigIntWorkerPool.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7124,7 +16746,7 @@ base class TestBigIntWorkerPool extends sq.WorkerPool<TestBigIntWorker>
        );
 
   // ignore: use_super_parameters
-  TestBigIntWorkerPool.wasm({
+  _$TestBigIntWorkerPool.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7143,6 +16765,195 @@ base class TestBigIntWorkerPool extends sq.WorkerPool<TestBigIntWorker>
 
   @override
   Future<BigInt> add(BigInt a, BigInt b) => execute((w) => w.add(a, b));
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestBigInt
+base class TestBigIntWorkerPool
+    with Releasable
+    implements _$TestBigIntWorkerPool {
+  TestBigIntWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestBigIntWorkerPool({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestBigIntWorkerPool(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestBigIntWorkerPool.inProc() instead')
+  TestBigIntWorkerPool.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestBigIntWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestBigIntWorkerPool.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestBigIntWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestBigIntWorkerPool.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestBigIntWorkerPool.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestBigIntWorkerPool.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestBigIntWorkerPool.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestBigIntWorkerPool _$pool;
+
+  static final Finalizer<_$TestBigIntWorkerPool> _finalizer =
+      Finalizer<_$TestBigIntWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<BigInt> add(BigInt a, BigInt b) => _$pool.add(a, b);
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestBigIntWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestBigIntWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestBigIntWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestBigIntWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestBigIntWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Command ids used in operations map
@@ -7241,11 +17052,11 @@ sq.WorkerService $TestCustomDataInitializer(sq.WorkerRequest $req) =>
     _$TestCustomData$WorkerService();
 
 /// Worker for TestCustomData
-base class TestCustomDataWorker extends sq.Worker
+base class _$TestCustomDataWorker extends sq.Worker
     with _$TestCustomData$Invoker, _$TestCustomData$Facade
     implements TestCustomData {
   // ignore: use_super_parameters
-  TestCustomDataWorker({
+  _$TestCustomDataWorker({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -7256,9 +17067,8 @@ base class TestCustomDataWorker extends sq.Worker
          concurrencySettings: concurrencySettings,
        );
 
-  @Deprecated('Use TestCustomDataWorker.inProc() instead')
   // ignore: use_super_parameters
-  TestCustomDataWorker.vm({
+  _$TestCustomDataWorker.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -7270,19 +17080,7 @@ base class TestCustomDataWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestCustomDataWorker.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings? concurrencySettings,
-  }) : super(
-         $TestCustomDataActivator(sq.WorkerChannelType.inProc),
-         threadHook: threadHook,
-         exceptionManager: exceptionManager,
-         concurrencySettings: concurrencySettings,
-       );
-
-  // ignore: use_super_parameters
-  TestCustomDataWorker.js({
+  _$TestCustomDataWorker.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -7294,7 +17092,7 @@ base class TestCustomDataWorker extends sq.Worker
        );
 
   // ignore: use_super_parameters
-  TestCustomDataWorker.wasm({
+  _$TestCustomDataWorker.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings? concurrencySettings,
@@ -7307,14 +17105,187 @@ base class TestCustomDataWorker extends sq.Worker
 
   @override
   List? getStartArgs() => null;
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker wrapper for TestCustomData
+base class TestCustomDataWorker
+    with Releasable
+    implements _$TestCustomDataWorker {
+  TestCustomDataWorker._(this._$worker) {
+    _finalizer.attach(this, _$worker, detach: _$worker._$detachToken);
+  }
+
+  TestCustomDataWorker({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestCustomDataWorker(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestCustomDataWorker.inProc() instead')
+  TestCustomDataWorker.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestCustomDataWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestCustomDataWorker.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestCustomDataWorker.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestCustomDataWorker.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestCustomDataWorker.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestCustomDataWorker.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings? concurrencySettings,
+  }) : this._(
+         _$TestCustomDataWorker.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestCustomDataWorker _$worker;
+
+  static final Finalizer<_$TestCustomDataWorker> _finalizer =
+      Finalizer<_$TestCustomDataWorker>((w) {
+        try {
+          _finalizer.detach(w._$detachToken);
+          w.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$worker.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  List? getStartArgs() => null;
+
+  @override
+  Future<List<CustomData>> many(List<CustomData> data) => _$worker.many(data);
+
+  @override
+  Future<CustomData> one(CustomData data) => _$worker.one(data);
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$worker.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$worker.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$worker.channelLogger = value;
+
+  @override
+  bool get isConnected => _$worker.isConnected;
+
+  @override
+  bool get isStopped => _$worker.isStopped;
+
+  @override
+  sq.WorkerStat getStats() => _$worker.getStats();
+
+  @override
+  Future<sq.Channel> start() => _$worker.start();
+
+  @override
+  void stop() => _$worker.stop();
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$worker.terminate(ex);
+
+  @override
+  sq.Channel? getSharedChannel() => _$worker.getSharedChannel();
+
+  @override
+  int get maxParallel => _$worker.maxParallel;
+
+  @override
+  Future<dynamic> send(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.send(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Stream<dynamic> stream(
+    int command, {
+    List args = const [],
+    CancelationToken? token,
+    bool inspectRequest = false,
+    bool inspectResponse = false,
+  }) => _$worker.stream(
+    command,
+    args: args,
+    token: token,
+    inspectRequest: inspectRequest,
+    inspectResponse: inspectResponse,
+  );
+
+  @override
+  Object get _$detachToken => _$worker._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 /// Worker pool for TestCustomData
-base class TestCustomDataWorkerPool extends sq.WorkerPool<TestCustomDataWorker>
+base class _$TestCustomDataWorkerPool
+    extends sq.WorkerPool<TestCustomDataWorker>
     with _$TestCustomData$Facade
     implements TestCustomData {
   // ignore: use_super_parameters
-  TestCustomDataWorkerPool({
+  _$TestCustomDataWorkerPool({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7331,9 +17302,8 @@ base class TestCustomDataWorkerPool extends sq.WorkerPool<TestCustomDataWorker>
          exceptionManager: exceptionManager,
        );
 
-  @Deprecated('Use TestCustomDataWorkerPool.inProc() instead')
   // ignore: use_super_parameters
-  TestCustomDataWorkerPool.vm({
+  _$TestCustomDataWorkerPool.inProc({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7351,25 +17321,7 @@ base class TestCustomDataWorkerPool extends sq.WorkerPool<TestCustomDataWorker>
        );
 
   // ignore: use_super_parameters
-  TestCustomDataWorkerPool.inProc({
-    sq.PlatformThreadHook? threadHook,
-    sq.ExceptionManager? exceptionManager,
-    sq.ConcurrencySettings concurrencySettings =
-        sq.ConcurrencySettings.oneCpuThread,
-  }) : super(
-         (
-           sq.ExceptionManager exceptionManager,
-           sq.ConcurrencySettings concurrencySettings,
-         ) => TestCustomDataWorker.inProc(
-           threadHook: threadHook,
-           exceptionManager: exceptionManager,
-         ),
-         concurrencySettings: concurrencySettings,
-         exceptionManager: exceptionManager,
-       );
-
-  // ignore: use_super_parameters
-  TestCustomDataWorkerPool.js({
+  _$TestCustomDataWorkerPool.js({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7387,7 +17339,7 @@ base class TestCustomDataWorkerPool extends sq.WorkerPool<TestCustomDataWorker>
        );
 
   // ignore: use_super_parameters
-  TestCustomDataWorkerPool.wasm({
+  _$TestCustomDataWorkerPool.wasm({
     sq.PlatformThreadHook? threadHook,
     sq.ExceptionManager? exceptionManager,
     sq.ConcurrencySettings concurrencySettings =
@@ -7410,6 +17362,198 @@ base class TestCustomDataWorkerPool extends sq.WorkerPool<TestCustomDataWorker>
 
   @override
   Future<CustomData> one(CustomData data) => execute((w) => w.one(data));
+
+  final _$detachToken = Object();
+}
+
+/// Finalizable worker pool wrapper for TestCustomData
+base class TestCustomDataWorkerPool
+    with Releasable
+    implements _$TestCustomDataWorkerPool {
+  TestCustomDataWorkerPool._(this._$pool) {
+    _finalizer.attach(this, _$pool, detach: _$pool._$detachToken);
+  }
+
+  TestCustomDataWorkerPool({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestCustomDataWorkerPool(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  @Deprecated('Use TestCustomDataWorkerPool.inProc() instead')
+  TestCustomDataWorkerPool.vm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestCustomDataWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestCustomDataWorkerPool.inProc({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestCustomDataWorkerPool.inProc(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestCustomDataWorkerPool.js({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestCustomDataWorkerPool.js(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  TestCustomDataWorkerPool.wasm({
+    sq.PlatformThreadHook? threadHook,
+    sq.ExceptionManager? exceptionManager,
+    sq.ConcurrencySettings concurrencySettings =
+        sq.ConcurrencySettings.oneCpuThread,
+  }) : this._(
+         _$TestCustomDataWorkerPool.wasm(
+           threadHook: threadHook,
+           exceptionManager: exceptionManager,
+           concurrencySettings: concurrencySettings,
+         ),
+       );
+
+  final _$TestCustomDataWorkerPool _$pool;
+
+  static final Finalizer<_$TestCustomDataWorkerPool> _finalizer =
+      Finalizer<_$TestCustomDataWorkerPool>((p) {
+        try {
+          _finalizer.detach(p._$detachToken);
+          p.release();
+        } catch (_) {
+          // finalizers must not throw
+        }
+      });
+
+  @override
+  void release() {
+    try {
+      _$pool.release();
+      super.release();
+    } catch (_) {
+      // release should not throw
+    }
+  }
+
+  @override
+  Future<List<CustomData>> many(List<CustomData> data) => _$pool.many(data);
+
+  @override
+  Future<CustomData> one(CustomData data) => _$pool.one(data);
+
+  @override
+  sq.ExceptionManager get exceptionManager => _$pool.exceptionManager;
+
+  @override
+  Logger? get channelLogger => _$pool.channelLogger;
+
+  @override
+  set channelLogger(Logger? value) => _$pool.channelLogger = value;
+
+  @override
+  sq.ConcurrencySettings get concurrencySettings => _$pool.concurrencySettings;
+
+  @override
+  Iterable<sq.WorkerStat> get fullStats => _$pool.fullStats;
+
+  @override
+  int get pendingWorkload => _$pool.pendingWorkload;
+
+  @override
+  int get maxSize => _$pool.maxSize;
+
+  @override
+  int get size => _$pool.size;
+
+  @override
+  Iterable<sq.WorkerStat> get stats => _$pool.stats;
+
+  @override
+  bool get stopped => _$pool.stopped;
+
+  @override
+  void cancelAll([sq.TaskException? ex]) => _$pool.cancelAll(ex);
+
+  @override
+  void cancel(sq.Task task, [sq.TaskException? ex]) => _$pool.cancel(task, ex);
+
+  @override
+  Future<void> start() => _$pool.start();
+
+  @override
+  int stop([bool Function(TestCustomDataWorker worker)? predicate]) =>
+      _$pool.stop(predicate);
+
+  @override
+  void terminate([sq.TaskTerminatedException? ex]) => _$pool.terminate(ex);
+
+  @override
+  Object registerWorkerPoolListener(
+    void Function(sq.WorkerStat, bool) listener,
+  ) => _$pool.registerWorkerPoolListener(listener);
+
+  @override
+  void unregisterWorkerPoolListener({
+    void Function(sq.WorkerStat, bool)? listener,
+    Object? token,
+  }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
+
+  @override
+  Future<T> execute<T>(
+    Future<T> Function(TestCustomDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.execute<T>(task, counter: counter);
+
+  @override
+  Stream<T> stream<T>(
+    Stream<T> Function(TestCustomDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.stream<T>(task, counter: counter);
+
+  @override
+  sq.StreamTask<T> scheduleStreamTask<T>(
+    Stream<T> Function(TestCustomDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleStreamTask<T>(task, counter: counter);
+
+  @override
+  sq.ValueTask<T> scheduleValueTask<T>(
+    Future<T> Function(TestCustomDataWorker worker) task, {
+    sq.PerfCounter? counter,
+  }) => _$pool.scheduleValueTask<T>(task, counter: counter);
+
+  @override
+  Object get _$detachToken => _$pool._$detachToken;
+
+  @override
+  final sq.OperationsMap operations = sq.WorkerService.noOperations;
 }
 
 final class _$Deser extends sq.MarshalingContext {
