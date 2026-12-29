@@ -81,11 +81,16 @@ class SquadronParameters {
     );
   }
 
-  SquadronParameter addOptional(String name, ManagedType type) => _register(
+  SquadronParameter addOptional(
+    String name,
+    ManagedType type, [
+    String? defaultValue,
+  ]) => _register(
     SquadronParameter.opt(
       name,
       type,
       _hasNamedParameters || !_hasOptionalParameters,
+      defaultValue,
     ),
   );
 

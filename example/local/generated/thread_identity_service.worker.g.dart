@@ -4,7 +4,7 @@
 part of '../thread_identity_service.dart';
 
 // **************************************************************************
-// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 8.0.0-wip)
 // **************************************************************************
 
 // dart format width=80

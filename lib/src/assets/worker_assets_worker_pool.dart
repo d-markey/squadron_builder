@@ -15,6 +15,7 @@ extension on WorkerAssets {
     final cs = poolParams.addOptional(
       'concurrencySettings',
       TConcurrencySettings,
+      '$TConcurrencySettings.oneCpuThread',
     );
 
     final publicWorkerPool = '${_service.name}WorkerPool';
@@ -32,12 +33,14 @@ extension on WorkerAssets {
     final ipcCs = poolIpcParams.addOptional(
       'concurrencySettings',
       TConcurrencySettings,
+      '$TConcurrencySettings.oneCpuThread',
     );
     final ipcAdditionalArgs =
         '${ipcCs.namedArgument()}, ${ipcEm.namedArgument()}';
     final workerIpcArgs = workerIpcParams.asArguments();
 
     final exceptionManager = '$TExceptionManager exceptionManager';
+    final concurrencySettings = '$TConcurrencySettings concurrencySettings';
     final workerArgs = workerParams.asArguments();
     final additionalArgs = '${cs.namedArgument()}, ${em.namedArgument()}';
 
@@ -45,17 +48,17 @@ extension on WorkerAssets {
     code.writeln('''/// Worker pool for $_name
         base class $workerPool extends $TWorkerPool<$_worker> with $_serviceFacade implements $_name {
           // ignore: use_super_parameters
-          $workerPool($poolParams) : super(($exceptionManager) => $_worker($workerArgs), $additionalArgs);
+          $workerPool($poolParams) : super(($exceptionManager, $concurrencySettings) => $_worker($workerArgs), $additionalArgs);
 
-          ${_service.inProc ? '@$TDeprecated(\'Use ${workerPool.replaceAll('\$', '\\\$')}.inProc() instead\')\n// ignore: use_super_parameters\n$workerPool.vm($poolParams) : super(($exceptionManager) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
+          ${(_service.inProc & !finalizable) ? '@$TDeprecated(\'Use ${workerPool.replaceAll('\$', '\\\$')}.inProc() instead\')\n// ignore: use_super_parameters\n$workerPool.vm($poolParams) : super(($exceptionManager, $concurrencySettings) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
 
-          ${_service.inProc ? '// ignore: use_super_parameters\n$workerPool.inProc($poolParams) : super(($exceptionManager) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
+          ${_service.inProc ? '// ignore: use_super_parameters\n$workerPool.inProc($poolParams) : super(($exceptionManager, $concurrencySettings) => $_worker.inProc($workerArgs), $additionalArgs);' : ''}
 
-          ${_service.ipc ? '// ignore: use_super_parameters\n$workerPool.ipc($poolIpcParams) : super(($exceptionManager) => $_worker.ipc($workerIpcArgs), $ipcAdditionalArgs);' : ''}
+          ${_service.ipc ? '// ignore: use_super_parameters\n$workerPool.ipc($poolIpcParams) : super(($exceptionManager, $concurrencySettings) => $_worker.ipc($workerIpcArgs), $ipcAdditionalArgs);' : ''}
 
-          ${_service.js ? '// ignore: use_super_parameters\n$workerPool.js($poolParams) : super(($exceptionManager) => $_worker.js($workerArgs), $additionalArgs);' : ''}
+          ${_service.js ? '// ignore: use_super_parameters\n$workerPool.js($poolParams) : super(($exceptionManager, $concurrencySettings) => $_worker.js($workerArgs), $additionalArgs);' : ''}
 
-          ${_service.wasm ? '// ignore: use_super_parameters\n$workerPool.wasm($poolParams) : super(($exceptionManager) => $_worker.wasm($workerArgs), $additionalArgs);' : ''}
+          ${_service.wasm ? '// ignore: use_super_parameters\n$workerPool.wasm($poolParams) : super(($exceptionManager, $concurrencySettings) => $_worker.wasm($workerArgs), $additionalArgs);' : ''}
 
           ${_service.fields.values.map((f) => f.override(this)).join('\n\n')}
 

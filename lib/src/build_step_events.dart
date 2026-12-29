@@ -161,7 +161,7 @@ class BuildStepCodeEvent extends BuildStepEvent {
   }
 
   void importSquadronProcessRunner(AssetId asset, String alias) {
-    _import(asset, 'package:squadron/squadron_process_runner.dart', alias);
+    _import(asset, 'package:squadron/squadron_ipc.dart', alias);
   }
 
   void importDartCore(AssetId asset, String alias) {

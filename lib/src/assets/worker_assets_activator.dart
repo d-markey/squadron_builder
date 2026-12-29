@@ -84,7 +84,7 @@ extension ActivatorExt on WorkerAssets {
           '''const $epName = $TWebEntryPoint('$baseWorkerUrl.$ext$version');
 
              $TEntryPoint \$get$_serviceActivator($TWorkerChannelType channelType) {
-             if (channelType.isWeb) {
+             if (channelType.platform.isWeb) {
                return $epName;
              } else {
                throw $TUnsupportedError('\${channelType.label} not supported.');

@@ -2,14 +2,14 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 8.0.0-wip)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart';
 
 import '../fibonacci_service.dart';
 
-import 'package:squadron/squadron_process_runner.dart';
+import 'package:squadron/squadron_ipc.dart';
 
 const $FibonacciServiceIpcEntryPoint = IpcEntryPoint('');
 

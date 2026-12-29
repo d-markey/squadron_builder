@@ -16,20 +16,40 @@ class SquadronParameter {
     this.isOptional,
     bool isRequired,
     this.isCancelationToken,
-    this.defaultValue,
+    String? defaultValue,
     this.marshaler,
     this.serIdx,
     this.isSharedService,
-  ) : required = isRequired ? 'required ' : '';
+  ) : required = isRequired ? 'required ' : '',
+      defaultValue = defaultValue?.trim() ?? '';
 
-  static SquadronParameter opt(String name, ManagedType type, bool named) =>
+  static SquadronParameter opt(
+    String name,
+    ManagedType type,
+    bool named, [
+    String? defaultValue,
+  ]) => SquadronParameter._(
+    name,
+    type,
+    null,
+    named,
+    !named,
+    false,
+    false,
+    defaultValue,
+    null,
+    -1,
+    false,
+  );
+
+  static SquadronParameter req(String name, ManagedType type, bool named) =>
       SquadronParameter._(
         name,
         type,
         null,
         named,
         !named,
-        false,
+        true,
         false,
         null,
         null,
@@ -100,13 +120,13 @@ class SquadronParameter {
   final bool isOptional;
   final String required;
   final bool isCancelationToken;
-  final String? defaultValue;
+  final String defaultValue;
   final int serIdx;
   final Marshaler? marshaler;
   final bool isSharedService;
 
   bool get mayBeNull =>
-      (isOptional || (isNamed && required.isEmpty)) && defaultValue == null;
+      (isOptional || (isNamed && required.isEmpty)) && defaultValue.isEmpty;
 
   bool get isPublicField => (field?.name?.startsWith('_') == false);
 
@@ -117,12 +137,12 @@ class SquadronParameter {
   @override
   String toString() {
     final realType = (serIdx < 0 && mayBeNull) ? type.nullable : type;
-    return '$required${isPublicField ? 'this.' : '$realType '}$name${defaultValue == null ? '' : ' = $defaultValue'}';
+    return '$required${isPublicField ? 'this.' : '$realType '}$name${defaultValue.isEmpty ? '' : ' = $defaultValue'}';
   }
 
   String toStringNoField() {
     final realType = (serIdx < 0 && mayBeNull) ? type.nullable : type;
-    return '$required$realType $name${defaultValue == null ? '' : ' = $defaultValue'}';
+    return '$required$realType $name${defaultValue.isEmpty ? '' : ' = $defaultValue'}';
   }
 
   bool get isSuperParam => serIdx >= 0;
@@ -130,10 +150,10 @@ class SquadronParameter {
   String toSuperParam() {
     if (isSuperParam) {
       // this is a super parameter
-      return '${required}super.$name${defaultValue == null ? '' : ' = $defaultValue'}';
+      return '${required}super.$name${defaultValue.isEmpty ? '' : ' = $defaultValue'}';
     }
     // programmatically added: may be null
     final realType = mayBeNull ? type.nullable : type;
-    return '$required$realType $name${defaultValue == null ? '' : ' = $defaultValue'}';
+    return '$required$realType $name${defaultValue.isEmpty ? '' : ' = $defaultValue'}';
   }
 }

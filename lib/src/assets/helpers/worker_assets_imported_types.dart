@@ -18,6 +18,7 @@ mixin _ImportedTypesMixin {
       ? '@override'
       : '@$_dartCoreAlias.override';
 
+  late final squadron = typeManager.squadron;
   late final TChannel = typeManager.TChannel;
   late final TPlatformChannel = typeManager.TPlatformChannel;
   late final TOperationsMap = typeManager.TOperationsMap;
@@ -27,7 +28,6 @@ mixin _ImportedTypesMixin {
   late final TInProcEntryPoint = typeManager.TInProcEntryPoint;
   late final TIpcEntryPoint = typeManager.TIpcEntryPoint;
   late final TWebEntryPoint = typeManager.TWebEntryPoint;
-  late final TSquadron = typeManager.TSquadron;
   late final TSquadronPlatformType = typeManager.TSquadronPlatformType;
   late final TWorkerChannelType = typeManager.TWorkerChannelType;
   late final TPlatformThreadHook = typeManager.TPlatformThreadHook;
@@ -36,6 +36,7 @@ mixin _ImportedTypesMixin {
   late final TWorker = typeManager.TWorker;
   late final TWorkerPool = typeManager.TWorkerPool;
   late final TTask = typeManager.TTask;
+  late final TTaskException = typeManager.TTaskException;
   late final TValueTask = typeManager.TValueTask;
   late final TStreamTask = typeManager.TStreamTask;
   late final TTaskTerminatedException = typeManager.TTaskTerminatedException;

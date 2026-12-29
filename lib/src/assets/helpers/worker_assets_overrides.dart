@@ -17,6 +17,7 @@ extension SquadronOverrides on WorkerAssets {
       'void stop()': ['stop()'],
       'void terminate([$TTaskTerminatedException? ex])': ['terminate(ex)'],
       '$TChannel? getSharedChannel()': ['getSharedChannel()'],
+      '$TInt get maxParallel': ['maxParallel'],
       // worker tasks
       '$TFuture<$TDynamic> send($TInt command, {$TList args = const [], $TCancelationToken? token, $TBool inspectRequest = false, $TBool inspectResponse = false})': [
         'send(command, args: args, token: token, inspectRequest: inspectRequest, inspectResponse: inspectResponse)',
@@ -43,10 +44,8 @@ extension SquadronOverrides on WorkerAssets {
       '$TIterable<$TWorkerStat> get stats': ['stats'],
       '$TBool get stopped': ['stopped'],
       // pool & task control
-      'void cancelAll([$TString? message])': ['cancelAll(message)'],
-      'void cancel($TTask task, [$TString? message])': [
-        'cancel(task, message)',
-      ],
+      'void cancelAll([$TTaskException? ex])': ['cancelAll(ex)'],
+      'void cancel($TTask task, [$TTaskException? ex])': ['cancel(task, ex)'],
       '$TFuture<void> start()': ['start()'],
       '$TInt stop([$TBool Function(@TWorker@ worker)? predicate])': [
         'stop(predicate)',

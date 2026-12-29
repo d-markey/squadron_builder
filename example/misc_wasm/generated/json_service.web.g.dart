@@ -2,7 +2,7 @@
 // dart format width=80
 
 // **************************************************************************
-// Generator: WorkerGenerator 10.0.0-wip (Squadron 7.4.5)
+// Generator: WorkerGenerator 10.0.0-wip (Squadron 8.0.0-wip)
 // **************************************************************************
 
 import 'package:squadron/squadron.dart' as sq;
@@ -19,7 +19,7 @@ const $JsonServiceWasmEntryPoint = sq.WebEntryPoint(
 );
 
 sq.EntryPoint $getJsonServiceActivator(sq.WorkerChannelType channelType) {
-  if (channelType.isWeb) {
+  if (channelType.platform.isWeb) {
     return $JsonServiceWasmEntryPoint;
   } else {
     throw UnsupportedError('${channelType.label} not supported.');

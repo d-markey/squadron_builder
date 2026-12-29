@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:cancelation_token/cancelation_token.dart';
 import 'package:logger/web.dart';
 import 'package:squadron/squadron.dart';
+import 'package:squadron/squadron_ipc.dart';
 import 'package:using/using.dart';
 
 import 'generated/hello_world.activator.g.dart';

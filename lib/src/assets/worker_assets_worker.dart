@@ -73,11 +73,15 @@ extension on WorkerAssets {
       'exceptionManager',
       TExceptionManager,
     );
+    final concurrencySettings = workerParams.addOptional(
+      'concurrencySettings',
+      TConcurrencySettings,
+    );
 
     final additionalArgs =
-        '${threadHook.namedArgument()}, ${exceptionManager.namedArgument()}';
+        '${threadHook.namedArgument()}, ${exceptionManager.namedArgument()}, ${concurrencySettings.namedArgument()}';
 
-    final args = '$_serviceActivator($TSquadron.channelType), $additionalArgs';
+    final args = '$_serviceActivator($squadron.channelType), $additionalArgs';
     final vmArgs =
         '$_serviceActivator($TWorkerChannelType.inProc), $additionalArgs';
     final jsArgs =
@@ -89,6 +93,7 @@ extension on WorkerAssets {
     final ipcProcess = workerIpcParams.addOptional('process', TString);
     workerIpcParams.addOptional('threadHook', TPlatformThreadHook);
     workerIpcParams.addOptional('exceptionManager', TExceptionManager);
+    workerIpcParams.addOptional('concurrencySettings', TConcurrencySettings);
 
     final ipcArgs =
         '${ipcProcess.name} == null ? \$$_serviceActivator($TWorkerChannelType.ipc) : $TIpcEntryPoint(${ipcProcess.name}), $additionalArgs';
@@ -103,7 +108,7 @@ extension on WorkerAssets {
           // ignore: use_super_parameters
           $worker($workerParams) : $setStartArgs super(\$$args);
 
-          ${_service.inProc ? '@$TDeprecated(\'Use ${worker.replaceAll('\$', '\\\$')}.inProc() instead\')\n// ignore: use_super_parameters\n$worker.vm($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
+          ${(_service.inProc & !finalizable) ? '@$TDeprecated(\'Use ${worker.replaceAll('\$', '\\\$')}.inProc() instead\')\n// ignore: use_super_parameters\n$worker.vm($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
 
           ${_service.inProc ? '// ignore: use_super_parameters\n$worker.inProc($workerParams) : $setStartArgs super(\$$vmArgs);' : ''}
 
