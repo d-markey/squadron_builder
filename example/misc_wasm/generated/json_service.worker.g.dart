@@ -384,7 +384,7 @@ base class JsonServiceWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);

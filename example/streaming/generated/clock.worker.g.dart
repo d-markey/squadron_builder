@@ -519,7 +519,7 @@ base class ClockWorkerPool with Releasable implements _$ClockWorkerPool {
       _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);

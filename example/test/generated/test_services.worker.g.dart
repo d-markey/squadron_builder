@@ -502,7 +502,7 @@ base class TestParameterLessWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -1075,7 +1075,7 @@ base class TestReqPositionalWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -1642,7 +1642,7 @@ base class TestOptNullPositionalWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -2208,7 +2208,7 @@ base class TestOptDefPositionalWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -2779,7 +2779,7 @@ base class TestOptNullDefPositionalWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -3368,7 +3368,7 @@ base class TestReqPositionalFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -3965,7 +3965,7 @@ base class TestOptNullPositionalFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -4557,7 +4557,7 @@ base class TestOptDefPositionalFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -5156,7 +5156,7 @@ base class TestOptNullDefPositionalFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -5750,7 +5750,7 @@ base class TestReqPositionalPrivateFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -6350,7 +6350,7 @@ base class TestOptNullPositionalPrivateFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -6948,7 +6948,7 @@ base class TestOptDefPositionalPrivateFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -7555,7 +7555,7 @@ base class TestOptNullDefPositionalPrivateFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -8132,7 +8132,7 @@ base class TestOptNullNamedWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -8705,7 +8705,7 @@ base class TestOptDefNamedWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -9279,7 +9279,7 @@ base class TestOptNullDefNamedWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -9868,7 +9868,7 @@ base class TestOptNullNamedFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -10457,7 +10457,7 @@ base class TestOptDefNamedFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -11046,7 +11046,7 @@ base class TestOptNullDefNamedFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -11731,7 +11731,7 @@ base class TestTypedDataWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -12327,7 +12327,7 @@ base class TestOptNullNamedPrivateFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -12923,7 +12923,7 @@ base class TestOptDefNamedPrivateFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -13519,7 +13519,7 @@ base class TestOptNullDefNamedPrivateFieldWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -14141,7 +14141,7 @@ base class TestPrefixedImportTypeWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -15098,7 +15098,7 @@ base class TestInstallableWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -15762,7 +15762,7 @@ base class TestRecordTypesWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -16365,7 +16365,7 @@ base class TestRequiredSuperParamWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -16920,7 +16920,7 @@ base class TestBigIntWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
@@ -17520,7 +17520,7 @@ base class TestCustomDataWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @override
-  void unregisterWorkerPoolListener({
+  bool unregisterWorkerPoolListener({
     void Function(sq.WorkerStat, bool)? listener,
     Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);

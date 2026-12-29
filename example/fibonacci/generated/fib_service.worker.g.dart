@@ -474,7 +474,7 @@ base class FibServiceWorkerPool
   ) => _$pool.registerWorkerPoolListener(listener);
 
   @dc.override
-  void unregisterWorkerPoolListener({
+  dc.bool unregisterWorkerPoolListener({
     void Function(WorkerStat, dc.bool)? listener,
     dc.Object? token,
   }) => _$pool.unregisterWorkerPoolListener(listener: listener, token: token);
